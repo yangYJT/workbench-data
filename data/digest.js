@@ -1,106 +1,70 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.digest = {
   "date": "20261204",
-  "generatedAt": "2026-12-03T16:26:04.569Z",
+  "generatedAt": "2026-12-04T03:13:38.068Z",
   "papers": [
     {
-      "title": "Grounded Policy Learning for Computer Use Agents",
-      "link": "http://arxiv.org/abs/2612.04357v1",
-      "published": "2026-12-02",
-      "summary": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that"
+      "title": "The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve",
+      "link": "http://arxiv.org/abs/2612.04951v1",
+      "published": "2026-12-03",
+      "summary": "LLM-driven program search has produced strong scientific and engineering results. Its outcome depends on three inputs, the model that proposes changes, the search method that selects parents, and the compute budget. Earlier works mostly vary one input at a time and use different computational cost units, tasks and scoring, so they cannot show how to divide a budget among them. We present, to our knowledge, the most thorough controlled evaluation of all three, spanning 20 tasks in six domains, seven search methods (three open evolutionary systems, four simple controls) and nine models from three families, all scored in one shared environment. Half the tasks, including popular ones, are too sa"
     },
     {
-      "title": "FLIP: Fast and Accurate Global Lipschitz Estimation for Large Feedforward Networks",
-      "link": "http://arxiv.org/abs/2612.04353v1",
-      "published": "2026-12-02",
-      "summary": "The Lipschitz constant of neural networks is widely used in robustness, control, generalization bounds, and training stability. As modern neural networks continue to scale, existing methods for Lipschitz estimation are either very time-consuming or overly loose. In this work, we focus on both fast and accurate Lipschitz estimation for large feedforward neural networks. We first reformulate the well-known semidefinite program (SDP) framework into an explicit recursive form, and introduce a key theoretical result, bound backpropagation: the SDP objective has upper and lower bounds that can be propagated backward along the recursive computation graph and depend only on partial variables. Levera"
+      "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+      "link": "http://arxiv.org/abs/2612.04946v1",
+      "published": "2026-12-03",
+      "summary": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By w"
     },
     {
-      "title": "Double Conditioning Architecture: A Hybrid Neural Approach for Refining Multi-Horizon Demand Forecasts",
-      "link": "http://arxiv.org/abs/2612.04348v1",
-      "published": "2026-12-02",
-      "summary": "Multi-horizon demand forecasting presents challenges related to temporal accuracy and cumulative demand volume estimation, even when forecasts are already available. This study proposes Double Conditioning Architecture (DCA), a hybrid and modular neural architecture designed to refine existing forecasts through double conditioning, volumetric adjustment, and deviation control relative to an external predictive signal. The evaluation involved nine heterogeneous datasets, three temporal partitions, and a twelve-period forecasting horizon, considering three neural configurations: DNN- LSTM-DCA, TCN-Transformer-DCA, and TSMixer-TimeXer-DCA. The initial predictive signal was obtained using Overal"
+      "title": "GeoProblem Factory: A Visual Interaction System for Solvable and Controllable Geometric Problem Generation by Leveraging Symbolic Deduction Engine",
+      "link": "http://arxiv.org/abs/2612.04943v1",
+      "published": "2026-12-03",
+      "summary": "We propose a novel system, GeoProblem Factory, designed to effectively generate high-quality geometry problems for intelligent education. The system enables to efficiently produce batches of geometry problems for teachers and students, either to save time and manual effort or to support personalized learning. Generating geometry problems is particularly challenging, as it requires ensuring both solvability and controllability from a pedagogical perspective. To address these issues, we adopt a state-of-the-art pipeline method based on a symbolic deduction engine and develop a visual interaction demo. This demo allows users to easily refine the generated problems through visual operations. It "
     },
     {
-      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
-      "link": "http://arxiv.org/abs/2612.04338v1",
-      "published": "2026-12-02",
-      "summary": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but combines it wrongly. We study whether autonomous harness evolution, which has improved other reasoning-heavy tasks, can close this gap, and what it discovers when it does. In SpatialDarwin, a VLM coding agent evolves the spatial reasoning harness around a frozen policy under three conditions: prompt-alone, prompt-and-tools, and prompt + tools + code. Evolution improves held-out performance in every condition. Across independent runs, t"
+      "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
+      "link": "http://arxiv.org/abs/2612.04941v1",
+      "published": "2026-12-03",
+      "summary": "To advance pretraining for low-resource languages, we construct NaijaWeb, a filtered and cleaned corpus of 527.4M tokens (856,317 documents) in Hausa, Igbo and Yorùbá. We process Common Crawl snapshots from 2024 to 2026, filter and deduplicate them, and remove machine-translated localisation sites, which we screen manually. Next, we recruit native-speaker annotators to label documents as keep or drop, and train a classifier on these labels to select high-quality documents. To test this selection, we pretrain a small language model on it and on a random sample of the same size from the deduplicated pool, and compare the loss on held-out sets in the three languages: our selection has lower los"
     },
     {
-      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
-      "link": "http://arxiv.org/abs/2612.04336v1",
-      "published": "2026-12-02",
-      "summary": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a singl"
+      "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+      "link": "http://arxiv.org/abs/2612.04936v1",
+      "published": "2026-12-03",
+      "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent hu"
     },
     {
-      "title": "AfterMath: Predicting 3D World Motion from Human and Robot Actions",
-      "link": "http://arxiv.org/abs/2612.04328v1",
-      "published": "2026-12-02",
-      "summary": "Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial image, its 3D pointmap, and a sequence of intended human or robot motions, we predict how points in the scene will move. We present AfterMath, which repurposes a pretrained video diffusion backbone to forecast these trajectories in a single forward pass, without iterative denoising. On a single RTX PRO 6000 Blackwell, AfterMath forecasts 21 future frames in one second, with peak GPU memory usage of 8.7 GB. We represent actions through the 3D surface geometry of human hands and robot arms, providi"
+      "title": "PingParty: Real-Time Coordination of Embodied Agent Teams",
+      "link": "http://arxiv.org/abs/2612.04935v1",
+      "published": "2026-12-03",
+      "summary": "Embodied foundation-model teams are mostly evaluated in worlds that pause while agents think, isolating paused task capability while hiding the physical cost of deliberation and communication. For real-time tasks, teams must act in small time frames while agents still share private observations about the environment, creating a speed-expressiveness tension seldom covered by existing benchmarks. Our work aims to fill this gap. Here we introduce PingParty, a benchmark that tests the behavior for collaborative tasks when the world keeps running while multiple agents decide, where the action of an agent is based on an expired world state due to its own decision latency. In both a 120 Hz 2-4 play"
     },
     {
-      "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
-      "link": "http://arxiv.org/abs/2612.04327v1",
-      "published": "2026-12-02",
-      "summary": "Recent works have developed control barrier function (CBF) based methods for enforcing safety and temporal constraints in robotic systems. However, synthesizing feedback controllers for nonlinear systems under metric temporal logic specifications remains challenging, due to the stringent timing requirements in metric temporal logic. The problem is especially difficult when both the controller and the certificate for satisfying the formula must be learned from data. In this paper, we propose an Actor-Critic Neural Control Barrier Function (AC-CBF) framework for jointly learning feedback policies and neural CBF certificates that satisfy a subclass of metric temporal logic tasks. We focus on sp"
+      "title": "Learning Memory Update Policies for Streaming Video Understanding through Reinforcement Learning",
+      "link": "http://arxiv.org/abs/2612.04928v1",
+      "published": "2026-12-03",
+      "summary": "Streaming video understanding requires compact memory that preserves useful information as new observations arrive. Existing training-free methods often compress visual memory using heuristic criteria, while conventional KV-cache pruning has limited applicability to the linear-attention layers of hybrid backbones. We propose MURL (Memory Update Reinforcement Learning), a framework that learns visual-token retention policies for recursive memory updates through reinforcement learning. With the vision-language backbone frozen, a lightweight selector scores tokens from retained history and newly arrived observations. A history gate combines current contextual scores with stored importance estim"
     },
     {
-      "title": "Rebalance to Retrieve: Closed-Loop Semantic Supplementation for Image-Text Matching",
-      "link": "http://arxiv.org/abs/2612.04324v1",
-      "published": "2026-12-02",
-      "summary": "Image-text matching compares two representations tacitly assumed to describe the same content at comparable granularity. They usually do not: a caption names a handful of concepts while its image affords many more, or the reverse. We formalise this as semantic coverage imbalance and make it measurable. Our Coverage-Balance Estimator projects both modalities onto one shared dictionary of dynamic semantic atoms and combines a mass gap with a content gap. We instantiate the balance estimator using a lever-inspired formulation in which own-side salience supplies the arm and cross-modal support supplies the force, yielding a statistic that is provably symmetric, approximately scale-invariant, exa"
+      "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation",
+      "link": "http://arxiv.org/abs/2612.04920v1",
+      "published": "2026-12-03",
+      "summary": "On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We identify an activation offset in the OPSD-trained student whose removal mitigates these issues, and show how to measure it: when the student and its original base model are run on a small set of shared prefixes, each consisting of a held-out question followed by a pre-written answer, their averaged residual streams over a fixed token span differ mainl"
     },
     {
-      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
-      "link": "http://arxiv.org/abs/2612.04322v1",
-      "published": "2026-12-02",
-      "summary": "LLM judges and model agreement are increasingly used as inexpensive substitutes for answer keys, yet it is often unclear what these signals actually measure. We study this question using 19,269 financial QA items whose reference answers can be verified by executing their calculations, together with constructed wrong answers. Five LLM judges score answer support and question determinacy. We find that what a judge sees can change the construct it measures. When the stated answer is visible, a question intended to measure whether the context determines a unique answer also discriminates correct from wrong answers; for the larger tested judges, its normalized wrong-answer discrimination reaches "
+      "title": "Glance: Visualising Reddit with Topics Over Time",
+      "link": "http://arxiv.org/abs/2612.04910v1",
+      "published": "2026-12-03",
+      "summary": "As more and more information is collected on the internet, it gets harder to keep up with all the news, developments and discussions pouring in across a multitude of domains including technology, politics, health, sports, etc. and follow a topic of interest. It is even harder to translate that information into valuable insights. With Glance, our motive is to detect and keep track of emerging topics on Reddit, while extracting more useful and hidden information by leveraging user feedback and other linked content so that individuals or organizations are able to stay on top of trends, plan ahead and make data-informed decisions."
     },
     {
-      "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
-      "link": "http://arxiv.org/abs/2612.04321v1",
-      "published": "2026-12-02",
-      "summary": "Deleting a record read at inference time is important for language model assistants when a user has entered wrong or sensitive information. Softmax attention can drop the keys and values of the record, but linear attention mixes every token into fixed-size recurrent states without per-token entries. We identify two limitations of the existing remedies: (i) replay reprocesses everything read after the record, and (ii) cheaper remedies subtract a difference saved when the record is read and miss the record's effect on later tokens. We propose Unwrite, which addresses both limitations by maintaining the record-free state alongside the model as it reads the text. Specifically, Unwrite runs the m"
+      "title": "CROSS-TRACE: Cost-Sensitive Linkage Auditing for Heterogeneous Security Alerts under Uncertain Evidence",
+      "link": "http://arxiv.org/abs/2612.04900v1",
+      "published": "2026-12-03",
+      "summary": "Two security monitors may report alarms without recording whether they refer to the same event. We study the cost of checking those links before deciding whether the monitors' combined benign false-alarm rate meets a specified limit. Using constructed pairings of HAI industrial scores and CIC-IDS2017 network scores, we examine exact finite-population bounds when the second monitor's alarm total is uncertain and some linkage replies may be incorrect. A cost-sensitive planner chooses the next record to inspect, but its predictions cannot alter the conditions for a valid decision. With 400 constructed benign pairs, the same marginal alarm counts allow combined false-positive rates between 5.25%"
     }
   ],
   "ph": [
-    {
-      "title": "Wiro AI",
-      "link": "https://www.producthunt.com/products/wiro-ai",
-      "published": "2026-11-20",
-      "desc": "AI agents with their own computer do the work you outsource Discussion | Link"
-    },
-    {
-      "title": "siliXon",
-      "link": "https://www.producthunt.com/products/silixon",
-      "published": "2026-12-02",
-      "desc": "Design and order circuit boards from ChatGPT or Claude Discussion | Link"
-    },
-    {
-      "title": "Eevi",
-      "link": "https://www.producthunt.com/products/eevi",
-      "published": "2026-12-01",
-      "desc": "An AI language tutor you talk with, now with Apple CarPlay Discussion | Link"
-    },
-    {
-      "title": "Capstacker",
-      "link": "https://www.producthunt.com/products/capstacker",
-      "published": "2026-12-02",
-      "desc": "Hire execs and senior talent. Pay on results. Discussion | Link"
-    },
-    {
-      "title": "CreateOS Sandbox OSS",
-      "link": "https://www.producthunt.com/products/createos",
-      "published": "2026-12-01",
-      "desc": "Open-source sandboxes for AI agents. Fast and secure. Discussion | Link"
-    },
-    {
-      "title": "Faraday for iPhone",
-      "link": "https://www.producthunt.com/products/faraday-4",
-      "published": "2026-11-30",
-      "desc": "The quickest, most organised inbox ever built. Now on iOS! Discussion | Link"
-    },
     {
       "title": "Dark Studio",
       "link": "https://www.producthunt.com/products/dark-studio",
@@ -108,10 +72,28 @@ window.WORKBENCH.digest = {
       "desc": "Turns AI agents into skilled video editors Discussion | Link"
     },
     {
-      "title": "Waku Agent",
-      "link": "https://www.producthunt.com/products/waku-one",
-      "published": "2026-12-02",
-      "desc": "Say it once on your phone, and every AI agent remembers Discussion | Link"
+      "title": "BiteBye",
+      "link": "https://www.producthunt.com/products/bitebye",
+      "published": "2026-06-01",
+      "desc": "Catch nail biting in real time with your webcam Discussion | Link"
+    },
+    {
+      "title": "athletedata MCP",
+      "link": "https://www.producthunt.com/products/athletedata-mcp",
+      "published": "2026-11-30",
+      "desc": "Garmin, WHOOP and 40+ apps, all inside Claude and ChatGPT Discussion | Link"
+    },
+    {
+      "title": "hiCreator",
+      "link": "https://www.producthunt.com/products/hicreator",
+      "published": "2026-11-23",
+      "desc": "Turn a product link into a signed influencer campaign Discussion | Link"
+    },
+    {
+      "title": "AltaSec",
+      "link": "https://www.producthunt.com/products/altasec",
+      "published": "2026-11-02",
+      "desc": "Quality and security testing for AI chat and voice agents Discussion | Link"
     },
     {
       "title": "Rook for Agent Assurance",
@@ -120,234 +102,252 @@ window.WORKBENCH.digest = {
       "desc": "Test your AI agents across workflows, tools and actions Discussion | Link"
     },
     {
-      "title": "hiCreator",
-      "link": "https://www.producthunt.com/products/hicreator",
-      "published": "2026-11-23",
-      "desc": "Turn a product link into a signed influencer campaign Discussion | Link"
+      "title": "Reverbot",
+      "link": "https://www.producthunt.com/products/reverbot",
+      "published": "2026-12-02",
+      "desc": "Voice assistant that answers in your earbuds, hands-free Discussion | Link"
+    },
+    {
+      "title": "Backdrop",
+      "link": "https://www.producthunt.com/products/backdrop",
+      "published": "2026-12-01",
+      "desc": "Create AI coworkers for any workflow Discussion | Link"
+    },
+    {
+      "title": "Dockito",
+      "link": "https://www.producthunt.com/products/dockito",
+      "published": "2026-12-01",
+      "desc": "Every document your product needs. Discussion | Link"
+    },
+    {
+      "title": "SPHEREx Space",
+      "link": "https://www.producthunt.com/products/spherex-space",
+      "published": "2026-11-15",
+      "desc": "Hunt for Planet Nine in NASA's infrared sky Discussion | Link"
     }
   ],
   "showhn": [
     {
       "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
       "url": "https://playground.archlang.uk/",
-      "score": 61,
-      "comments": 20
+      "score": 195,
+      "comments": 57
     },
     {
       "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
       "url": "https://github.com/giovantenne/nixorium",
-      "score": 17,
-      "comments": 13
+      "score": 130,
+      "comments": 49
     },
     {
       "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
       "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
-      "score": 168,
-      "comments": 55
+      "score": 263,
+      "comments": 87
+    },
+    {
+      "title": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator",
+      "url": "https://arktype.io/docs/blog/3.0",
+      "score": 38,
+      "comments": 8
     },
     {
       "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance",
       "url": "https://github.com/someben/dungeon-bang",
-      "score": 71,
-      "comments": 18
+      "score": 115,
+      "comments": 44
     },
     {
-      "title": "Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust",
-      "url": "https://github.com/hyscaler/HyScribe",
-      "score": 76,
-      "comments": 58
-    },
-    {
-      "title": "Show HN: Firakit, 793 two-tone SVG icons and name-based SVG avatars",
-      "url": "https://firicon.vercel.app",
-      "score": 2,
-      "comments": 0
-    },
-    {
-      "title": "Show HN: Fuck it – how I surrendered my privacy to agents",
-      "url": "https://dthree.github.io/posts/surrendered-my-privacy-to-agents/",
-      "score": 4,
-      "comments": 0
+      "title": "Show HN: Even More Gestures – Mac trackpad gestures with presets for 60 apps",
+      "url": "https://github.com/parterburn/even-more-gestures",
+      "score": 20,
+      "comments": 4
     },
     {
       "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
       "url": "https://guitarist.tools",
-      "score": 167,
-      "comments": 51
+      "score": 175,
+      "comments": 54
     },
     {
-      "title": "Show HN: Who owes whom in the AI buildout, mapped from SEC filings",
-      "url": "https://data.beetl.io/ai-bubble/",
-      "score": 2,
-      "comments": 0
+      "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
+      "url": "https://pryzmera.com/",
+      "score": 161,
+      "comments": 69
     },
     {
-      "title": "Show HN: Sprite32 – Open-source diffusion model for 32×32 sprites, from scratch",
-      "url": "https://sprite32.com",
-      "score": 2,
-      "comments": 1
+      "title": "Show HN: Fuck it – how I surrendered my privacy to agents",
+      "url": "https://dthree.github.io/posts/surrendered-my-privacy-to-agents/",
+      "score": 13,
+      "comments": 6
+    },
+    {
+      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+      "url": "https://github.com/dellarb/registreasy",
+      "score": 49,
+      "comments": 32
     }
   ],
   "hn": [
     {
-      "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
-      "url": "https://www.grilled.media/feed-a-bee/",
-      "score": 194,
-      "comments": 57
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "score": 161,
+      "comments": 104
+    },
+    {
+      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "score": 230,
+      "comments": 50
+    },
+    {
+      "title": "How far behind are open-weight models?",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "score": 550,
+      "comments": 451
+    },
+    {
+      "title": "Rex is now available to everyone",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "score": 695,
+      "comments": 243
+    },
+    {
+      "title": "Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "score": 136,
+      "comments": 23
+    },
+    {
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "score": 340,
+      "comments": 55
     },
     {
       "title": "Cloudflare will be fully post-quantum in 2027",
       "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "score": 412,
-      "comments": 206
+      "score": 773,
+      "comments": 411
     },
     {
-      "title": "I wish we’d stop talking about how we’re going to cure cancer",
-      "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
-      "score": 945,
-      "comments": 498
+      "title": "Laravel for COBOL",
+      "url": "https://github.com/pihedy/laravel-cobol",
+      "score": 393,
+      "comments": 122
     },
     {
-      "title": "Transferring Human Thoughts into Qwen",
-      "url": "https://ruxytrace.com/research/thought-transfer/",
-      "score": 91,
-      "comments": 29
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "score": 431,
+      "comments": 148
     },
     {
-      "title": "NSA advises immediate transition to post-quantum cryptography",
-      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-      "score": 2578,
-      "comments": 1226
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "score": 827,
+      "comments": 207
     },
     {
-      "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
-      "url": "https://playground.archlang.uk/",
-      "score": 61,
-      "comments": 20
+      "title": "How to hard-fork to save most funds in a quantum emergency (2024)",
+      "url": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
+      "score": 139,
+      "comments": 46
     },
     {
-      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
-      "url": "https://github.com/giovantenne/nixorium",
-      "score": 17,
-      "comments": 13
-    },
-    {
-      "title": "Anatomy of an AI Kill Chain",
-      "url": "https://ai-killchain.airwars.org",
-      "score": 412,
-      "comments": 307
-    },
-    {
-      "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
-      "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
-      "score": 168,
-      "comments": 55
-    },
-    {
-      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-      "score": 943,
-      "comments": 209
-    },
-    {
-      "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance",
-      "url": "https://github.com/someben/dungeon-bang",
-      "score": 71,
-      "comments": 18
-    },
-    {
-      "title": "What to Make of the NSA Advisory",
-      "url": "https://words.filippo.io/nsa-advisory/",
-      "score": 1072,
-      "comments": 310
+      "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+      "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
+      "score": 184,
+      "comments": 103
     }
   ],
   "hf": [
     {
       "id": "Amazon-FMR/Ergo",
       "url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "likes": 1878,
+      "likes": 2044,
       "downloads": 10312
     },
     {
       "id": "baidu/Unlimited-SVG",
       "url": "https://huggingface.co/baidu/Unlimited-SVG",
-      "likes": 1511,
+      "likes": 1612,
       "downloads": 20060
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-      "likes": 3972,
+      "likes": 4045,
       "downloads": 300528
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "likes": 684,
+      "downloads": 12
     },
     {
       "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "likes": 1117,
+      "likes": 1178,
       "downloads": 962541
     },
     {
       "id": "kandinskylab/Kandinsky-ImageSR-2.0",
       "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-      "likes": 596,
+      "likes": 662,
       "downloads": 7870
-    },
-    {
-      "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "likes": 470,
-      "downloads": 261617
     },
     {
       "id": "Lightricks/LTX-2.5",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
-      "likes": 13856,
+      "likes": 13949,
       "downloads": 3030400
     },
     {
-      "id": "SulphurAI/Sulphur-3",
-      "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-      "likes": 1356,
-      "downloads": 1189108
+      "id": "ibm-granite/granite-docling-v2-2b",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "likes": 425,
+      "downloads": 6054
     }
   ],
   "github": [
     {
       "name": "wrong-nebula/forma",
       "url": "https://github.com/wrong-nebula/forma",
-      "stars": 3695,
+      "stars": 5450,
       "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server"
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
-      "stars": 1950,
+      "stars": 2325,
       "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows."
     },
     {
-      "name": "SandBar-developer/VIctory-SandBar",
-      "url": "https://github.com/SandBar-developer/VIctory-SandBar",
-      "stars": 328,
-      "desc": "VIctory continued: a unified-memory / resizable-BAR memory model for running an Xbox Series title on PC (D3D12)"
+      "name": "luka0x12/Lyra",
+      "url": "https://github.com/luka0x12/Lyra",
+      "stars": 691,
+      "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the f"
+    },
+    {
+      "name": "RX-003/g1-multiline-research",
+      "url": "https://github.com/RX-003/g1-multiline-research",
+      "stars": 449,
+      "desc": "Google One 多商品订阅链路复现笔记：AI 可执行手册 + 踩坑清单"
+    },
+    {
+      "name": "GTA-VI-Port-Download/.github",
+      "url": "https://github.com/GTA-VI-Port-Download/.github",
+      "stars": 400,
+      "desc": "Grand Theft Auto VI takes players to Leonida, a fictional state inspired by Florida, where sun-soaked coastlines meet cr"
     },
     {
       "name": "matheusmongarde/zapflow",
       "url": "https://github.com/matheusmongarde/zapflow",
-      "stars": 305,
+      "stars": 324,
       "desc": "🤖 Seu WhatsApp virou CRM. Grátis e open source: atendimento, funil Kanban, Pix, agenda e agentes de IA (Claude, GPT, Ge"
-    },
-    {
-      "name": "theNetworkChuck/the-burrow",
-      "url": "https://github.com/theNetworkChuck/the-burrow",
-      "stars": 237,
-      "desc": "A local-first family portal and 1920x1080 kitchen wall dashboard you can run anywhere and shape with AI."
-    },
-    {
-      "name": "RyouDYFZ/RecognizeMe",
-      "url": "https://github.com/RyouDYFZ/RecognizeMe",
-      "stars": 221,
-      "desc": "Unlock your Mac with a glance👀"
     },
     {
       "name": "TeacherPinpoint/LocalSend",
@@ -380,12 +380,6 @@ window.WORKBENCH.digest = {
       "url": "https://github.com/BarrierPupa58/Upscayl",
       "stars": 214,
       "desc": "Free AI image upscaler for Windows. Real-ESRGAN models, GPU acceleration and batch mode. Upscale 4× (or 16×) offline wit"
-    },
-    {
-      "name": "yaojingang/boss-ai",
-      "url": "https://github.com/yaojingang/boss-ai",
-      "stars": 49,
-      "desc": "BOSS AI｜团队 AI 工作台账与 OKR 目标管理。汇总 Codex、Claude Code 用量、任务与产出，支持日报、价值评估、Git / Skill / Agent 接入和企业独立部署。"
     }
   ],
   "errors": []
