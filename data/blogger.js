@@ -1,6 +1,6 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "counts": {
     "bloggers": 50,
     "records": 41,
@@ -38,5 +38,5 @@ window.WORKBENCH.blogger = {
       "description": ""
     }
   ],
-  "dbPath": "../调研报告_v2/_系统文件/博主视频跟踪数据库.html"
+  "dbPath": "blogger.html"
 };
