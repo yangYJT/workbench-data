@@ -1,384 +1,384 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.digest = {
   "date": "20261204",
-  "generatedAt": "2026-12-04T03:13:38.068Z",
+  "generatedAt": "2026-12-04T13:51:47.798Z",
   "papers": [
     {
-      "title": "The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve",
-      "link": "http://arxiv.org/abs/2612.04951v1",
+      "title": "Agentic Geometric Perception",
+      "link": "http://arxiv.org/abs/2612.06322v1",
       "published": "2026-12-03",
-      "summary": "LLM-driven program search has produced strong scientific and engineering results. Its outcome depends on three inputs, the model that proposes changes, the search method that selects parents, and the compute budget. Earlier works mostly vary one input at a time and use different computational cost units, tasks and scoring, so they cannot show how to divide a budget among them. We present, to our knowledge, the most thorough controlled evaluation of all three, spanning 20 tasks in six domains, seven search methods (three open evolutionary systems, four simple controls) and nine models from three families, all scored in one shared environment. Half the tasks, including popular ones, are too sa"
+      "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent"
     },
     {
-      "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
-      "link": "http://arxiv.org/abs/2612.04946v1",
+      "title": "Linear? Representation? Hypothesis?",
+      "link": "http://arxiv.org/abs/2612.06321v1",
       "published": "2026-12-03",
-      "summary": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By w"
+      "summary": "Uses of the linear representation hypothesis (LRH) combine different, often implicit assumptions about what \"linear\" and \"representation\" mean, yielding hypotheses with distinct empirical claims. Building on prior work, we develop a framework that organizes these claims into seven categories and defines assessment criteria for each. Applying these criteria clarifies when studies invoking the LRH provide evidence for the same claim and when they address different questions. The evidence broadly supports linear decodability, with more variable findings for geometry, transfer, and behavioral control. We illustrate these distinctions through experiments on number representations, finding accurat"
     },
     {
-      "title": "GeoProblem Factory: A Visual Interaction System for Solvable and Controllable Geometric Problem Generation by Leveraging Symbolic Deduction Engine",
-      "link": "http://arxiv.org/abs/2612.04943v1",
+      "title": "Learning to Learn Experiential Knowledge",
+      "link": "http://arxiv.org/abs/2612.06319v1",
       "published": "2026-12-03",
-      "summary": "We propose a novel system, GeoProblem Factory, designed to effectively generate high-quality geometry problems for intelligent education. The system enables to efficiently produce batches of geometry problems for teachers and students, either to save time and manual effort or to support personalized learning. Generating geometry problems is particularly challenging, as it requires ensuring both solvability and controllability from a pedagogical perspective. To address these issues, we adopt a state-of-the-art pipeline method based on a symbolic deduction engine and develop a visual interaction demo. This demo allows users to easily refine the generated problems through visual operations. It "
+      "summary": "Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks. Although memory harnesses and workflows are effective, they are insufficient alone: models often fail to abstract rules or procedures that are salient for reuse, and instead record task-specific details that do not generalize to future tasks. We therefore propose to learn the memory update policy from outcomes on later tasks, using a minimal harness that leaves the model free to decide what to retain. Our method, NoteTaker, trains "
     },
     {
-      "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
-      "link": "http://arxiv.org/abs/2612.04941v1",
+      "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+      "link": "http://arxiv.org/abs/2612.06318v1",
       "published": "2026-12-03",
-      "summary": "To advance pretraining for low-resource languages, we construct NaijaWeb, a filtered and cleaned corpus of 527.4M tokens (856,317 documents) in Hausa, Igbo and Yorùbá. We process Common Crawl snapshots from 2024 to 2026, filter and deduplicate them, and remove machine-translated localisation sites, which we screen manually. Next, we recruit native-speaker annotators to label documents as keep or drop, and train a classifier on these labels to select high-quality documents. To test this selection, we pretrain a small language model on it and on a random sample of the same size from the deduplicated pool, and compare the loss on held-out sets in the three languages: our selection has lower los"
+      "summary": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank fo"
     },
     {
-      "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
-      "link": "http://arxiv.org/abs/2612.04936v1",
+      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+      "link": "http://arxiv.org/abs/2612.06312v1",
       "published": "2026-12-03",
-      "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent hu"
+      "summary": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusi"
     },
     {
-      "title": "PingParty: Real-Time Coordination of Embodied Agent Teams",
-      "link": "http://arxiv.org/abs/2612.04935v1",
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "link": "http://arxiv.org/abs/2612.06308v1",
       "published": "2026-12-03",
-      "summary": "Embodied foundation-model teams are mostly evaluated in worlds that pause while agents think, isolating paused task capability while hiding the physical cost of deliberation and communication. For real-time tasks, teams must act in small time frames while agents still share private observations about the environment, creating a speed-expressiveness tension seldom covered by existing benchmarks. Our work aims to fill this gap. Here we introduce PingParty, a benchmark that tests the behavior for collaborative tasks when the world keeps running while multiple agents decide, where the action of an agent is based on an expired world state due to its own decision latency. In both a 120 Hz 2-4 play"
+      "summary": "Existing approaches for failure prediction in vision-language-action models (VLAs) rely on information derived from policy inputs, outputs, and latent representations. However, the predictive value of relationships among internal signals, such as attention weights, value vectors, and hidden states, and their evolution during execution remains underexplored. We hypothesize that these patterns can support early and accurate prediction of a VLA's eventual failure. To capture these patterns, we introduce WAIT features, a set of hypothesis-driven introspective features organized around four categories: World Sensitivity, Attention-Attribution Agreement, Internal Coordination, and Temporal Consist"
     },
     {
-      "title": "Learning Memory Update Policies for Streaming Video Understanding through Reinforcement Learning",
-      "link": "http://arxiv.org/abs/2612.04928v1",
+      "title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
+      "link": "http://arxiv.org/abs/2612.06304v1",
       "published": "2026-12-03",
-      "summary": "Streaming video understanding requires compact memory that preserves useful information as new observations arrive. Existing training-free methods often compress visual memory using heuristic criteria, while conventional KV-cache pruning has limited applicability to the linear-attention layers of hybrid backbones. We propose MURL (Memory Update Reinforcement Learning), a framework that learns visual-token retention policies for recursive memory updates through reinforcement learning. With the vision-language backbone frozen, a lightweight selector scores tokens from retained history and newly arrived observations. A history gate combines current contextual scores with stored importance estim"
+      "summary": "Modern visual foundation models have demonstrated remarkable semantic representation capabilities. Yet, their dense features often lack the instance-level discrimination needed to separate individual objects, particularly those belonging to the same category. As a result, extracting instance-level predictions from frozen backbones commonly requires sophisticated task-specific decoders. We challenge this paradigm with MINDI, a representation-learning framework that explicitly incorporates category-agnostic instance discrimination into visual foundation models while preserving their semantic capabilities. By jointly optimizing instance discrimination and semantic knowledge distillation, MINDI "
     },
     {
-      "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation",
-      "link": "http://arxiv.org/abs/2612.04920v1",
+      "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+      "link": "http://arxiv.org/abs/2612.06302v1",
       "published": "2026-12-03",
-      "summary": "On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We identify an activation offset in the OPSD-trained student whose removal mitigates these issues, and show how to measure it: when the student and its original base model are run on a small set of shared prefixes, each consisting of a held-out question followed by a pre-written answer, their averaged residual streams over a fixed token span differ mainl"
+      "summary": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no exter"
     },
     {
-      "title": "Glance: Visualising Reddit with Topics Over Time",
-      "link": "http://arxiv.org/abs/2612.04910v1",
+      "title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+      "link": "http://arxiv.org/abs/2612.06297v1",
       "published": "2026-12-03",
-      "summary": "As more and more information is collected on the internet, it gets harder to keep up with all the news, developments and discussions pouring in across a multitude of domains including technology, politics, health, sports, etc. and follow a topic of interest. It is even harder to translate that information into valuable insights. With Glance, our motive is to detect and keep track of emerging topics on Reddit, while extracting more useful and hidden information by leveraging user feedback and other linked content so that individuals or organizations are able to stay on top of trends, plan ahead and make data-informed decisions."
+      "summary": "For general-purpose and humanoid robots to be useful in human-centric worlds (e.g., homes, clinics, and offices), they must be able to navigate safely in dynamic, multi-person environments and interact with people during an ongoing task. While existing works study social navigation or conversational interaction in isolation, we address both together and formulate this fundamental capability as interaction-aware navigation, pursuing a destination while orienting toward live speakers within a natural reaction window even when the speaker is independent of the destination. We present RoboLINE, the first multimodal framework for learning this task. Learning this capability presents three key cha"
     },
     {
-      "title": "CROSS-TRACE: Cost-Sensitive Linkage Auditing for Heterogeneous Security Alerts under Uncertain Evidence",
-      "link": "http://arxiv.org/abs/2612.04900v1",
+      "title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
+      "link": "http://arxiv.org/abs/2612.06293v1",
       "published": "2026-12-03",
-      "summary": "Two security monitors may report alarms without recording whether they refer to the same event. We study the cost of checking those links before deciding whether the monitors' combined benign false-alarm rate meets a specified limit. Using constructed pairings of HAI industrial scores and CIC-IDS2017 network scores, we examine exact finite-population bounds when the second monitor's alarm total is uncertain and some linkage replies may be incorrect. A cost-sensitive planner chooses the next record to inspect, but its predictions cannot alter the conditions for a valid decision. With 400 constructed benign pairs, the same marginal alarm counts allow combined false-positive rates between 5.25%"
+      "summary": "Many visual question answering (VQA) tasks on video depend on how specific objects move, change and interact, such as which one moved, what hit it, how many landed in a basket, or whether what happened was physically plausible. A person could answer such questions from a clip that shows only the objects, with everything else blanked out. Is that enough for a video language model (VLM), and if not, what else does it need to see? To address this question, we analyze object-centric reasoning in VLMs, tracing which visual tokens carry information about individual objects. For this analysis, we build two synthetic video benchmarks with training splits and exact per-object masks, one on physical p"
     }
   ],
   "ph": [
     {
-      "title": "Dark Studio",
-      "link": "https://www.producthunt.com/products/dark-studio",
+      "title": "SoduWork",
+      "link": "https://www.producthunt.com/products/soduwork",
+      "published": "2026-11-03",
+      "desc": "AI that works for every role Discussion | Link"
+    },
+    {
+      "title": "finerd split",
+      "link": "https://www.producthunt.com/products/finerd-split",
+      "published": "2026-11-27",
+      "desc": "An AI agent for splitting expenses in your group chat Discussion | Link"
+    },
+    {
+      "title": "Pictory",
+      "link": "https://www.producthunt.com/products/pictory",
+      "published": "2026-11-27",
+      "desc": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link"
+    },
+    {
+      "title": "Otari by Mozilla AI",
+      "link": "https://www.producthunt.com/products/mozilla-ai",
+      "published": "2026-07-02",
+      "desc": "Every model and tool your agents need Discussion | Link"
+    },
+    {
+      "title": "Dots for ChatGPT Plus",
+      "link": "https://www.producthunt.com/products/dots-by-openai",
+      "published": "2026-12-03",
+      "desc": "Your always-on AI agent now available on ChatGPT Plus Discussion | Link"
+    },
+    {
+      "title": "Google Search Console AI Insights",
+      "link": "https://www.producthunt.com/products/google",
       "published": "2026-12-02",
-      "desc": "Turns AI agents into skilled video editors Discussion | Link"
+      "desc": "Track your website's visibility in Google AI Search Discussion | Link"
     },
     {
-      "title": "BiteBye",
-      "link": "https://www.producthunt.com/products/bitebye",
-      "published": "2026-06-01",
-      "desc": "Catch nail biting in real time with your webcam Discussion | Link"
+      "title": "Mikama for Stripe",
+      "link": "https://www.producthunt.com/products/mikama-for-stripe",
+      "published": "2026-11-04",
+      "desc": "Turn your Stripe Dashboard into a full set of books Discussion | Link"
     },
     {
-      "title": "athletedata MCP",
-      "link": "https://www.producthunt.com/products/athletedata-mcp",
-      "published": "2026-11-30",
-      "desc": "Garmin, WHOOP and 40+ apps, all inside Claude and ChatGPT Discussion | Link"
+      "title": "Duospot",
+      "link": "https://www.producthunt.com/products/duospot",
+      "published": "2026-12-03",
+      "desc": "Leave a photo in the spot it was taken Discussion | Link"
     },
     {
-      "title": "hiCreator",
-      "link": "https://www.producthunt.com/products/hicreator",
-      "published": "2026-11-23",
-      "desc": "Turn a product link into a signed influencer campaign Discussion | Link"
+      "title": "Capies",
+      "link": "https://www.producthunt.com/products/capies",
+      "published": "2026-12-03",
+      "desc": "Your desktop companion for a smoother workflow Discussion | Link"
     },
     {
-      "title": "AltaSec",
-      "link": "https://www.producthunt.com/products/altasec",
-      "published": "2026-11-02",
-      "desc": "Quality and security testing for AI chat and voice agents Discussion | Link"
-    },
-    {
-      "title": "Rook for Agent Assurance",
-      "link": "https://www.producthunt.com/products/lambdatest",
-      "published": "2026-11-26",
-      "desc": "Test your AI agents across workflows, tools and actions Discussion | Link"
-    },
-    {
-      "title": "Reverbot",
-      "link": "https://www.producthunt.com/products/reverbot",
-      "published": "2026-12-02",
-      "desc": "Voice assistant that answers in your earbuds, hands-free Discussion | Link"
-    },
-    {
-      "title": "Backdrop",
-      "link": "https://www.producthunt.com/products/backdrop",
-      "published": "2026-12-01",
-      "desc": "Create AI coworkers for any workflow Discussion | Link"
-    },
-    {
-      "title": "Dockito",
-      "link": "https://www.producthunt.com/products/dockito",
-      "published": "2026-12-01",
-      "desc": "Every document your product needs. Discussion | Link"
-    },
-    {
-      "title": "SPHEREx Space",
-      "link": "https://www.producthunt.com/products/spherex-space",
-      "published": "2026-11-15",
-      "desc": "Hunt for Planet Nine in NASA's infrared sky Discussion | Link"
+      "title": "Zeniscan",
+      "link": "https://www.producthunt.com/products/zeniscan",
+      "published": "2026-11-27",
+      "desc": "Accessibility risk scan & AI agent readiness, in 5 minutes Discussion | Link"
     }
   ],
   "showhn": [
     {
-      "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
-      "url": "https://playground.archlang.uk/",
-      "score": 195,
-      "comments": 57
+      "title": "Show HN: Everglow – a private AI journal for iPhone that cites your own entries",
+      "url": "https://apps.apple.com/us/app/everglow-ai-journal-diary/id6775044981",
+      "score": 3,
+      "comments": 1
     },
     {
-      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
-      "url": "https://github.com/giovantenne/nixorium",
-      "score": 130,
-      "comments": 49
+      "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
+      "url": "https://playground.archlang.uk/",
+      "score": 252,
+      "comments": 67
+    },
+    {
+      "title": "Show HN: Custom X64-86 Operating System Written from Scratch",
+      "url": "https://github.com/adriantips/boltossource",
+      "score": 52,
+      "comments": 28
     },
     {
       "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
       "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
-      "score": 263,
-      "comments": 87
+      "score": 275,
+      "comments": 89
     },
     {
-      "title": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator",
-      "url": "https://arktype.io/docs/blog/3.0",
-      "score": 38,
-      "comments": 8
+      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
+      "url": "https://github.com/giovantenne/nixorium",
+      "score": 144,
+      "comments": 52
+    },
+    {
+      "title": "Show HN: Taskusanakirja – fastest Finnish to English dictionary",
+      "url": "https://taskusanakirja.com/",
+      "score": 3,
+      "comments": 0
     },
     {
       "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance",
       "url": "https://github.com/someben/dungeon-bang",
-      "score": 115,
-      "comments": 44
+      "score": 121,
+      "comments": 47
+    },
+    {
+      "title": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator",
+      "url": "https://arktype.io/docs/blog/3.0",
+      "score": 46,
+      "comments": 13
     },
     {
       "title": "Show HN: Even More Gestures – Mac trackpad gestures with presets for 60 apps",
       "url": "https://github.com/parterburn/even-more-gestures",
-      "score": 20,
-      "comments": 4
+      "score": 23,
+      "comments": 5
     },
     {
       "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
       "url": "https://guitarist.tools",
-      "score": 175,
-      "comments": 54
-    },
-    {
-      "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
-      "url": "https://pryzmera.com/",
-      "score": 161,
-      "comments": 69
-    },
-    {
-      "title": "Show HN: Fuck it – how I surrendered my privacy to agents",
-      "url": "https://dthree.github.io/posts/surrendered-my-privacy-to-agents/",
-      "score": 13,
-      "comments": 6
-    },
-    {
-      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
-      "url": "https://github.com/dellarb/registreasy",
-      "score": 49,
-      "comments": 32
+      "score": 181,
+      "comments": 56
     }
   ],
   "hn": [
     {
-      "title": "I quit big tech to build with AI",
-      "url": "https://drawsolve.com/blog/building-with-ai",
-      "score": 161,
-      "comments": 104
+      "title": "Why Aren't We Working Less?",
+      "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+      "score": 29,
+      "comments": 7
     },
     {
-      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-      "score": 230,
-      "comments": 50
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "score": 200,
+      "comments": 35
+    },
+    {
+      "title": "An OS with no threads: The Actor Model",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "score": 124,
+      "comments": 55
+    },
+    {
+      "title": "Avoiding embarrassment is getting expensive",
+      "url": "https://tornikeo.com/avoiding-embarrassment/",
+      "score": 207,
+      "comments": 120
+    },
+    {
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "score": 352,
+      "comments": 189
+    },
+    {
+      "title": "Got PQC?",
+      "url": "https://www.gotpqc.com",
+      "score": 25,
+      "comments": 7
     },
     {
       "title": "How far behind are open-weight models?",
       "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-      "score": 550,
-      "comments": 451
+      "score": 720,
+      "comments": 570
     },
     {
       "title": "Rex is now available to everyone",
       "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
-      "score": 695,
-      "comments": 243
+      "score": 941,
+      "comments": 326
     },
     {
-      "title": "Qwen4-35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "score": 136,
-      "comments": 23
+      "title": "Intellectual Debt After Generative AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "score": 254,
+      "comments": 213
     },
     {
-      "title": "Post-quantum key exchange in Tailscale v1.106",
-      "url": "https://tailscale.com/blog/pqc-key-exchange",
-      "score": 340,
-      "comments": 55
+      "title": "Memtest86+ v9.10 adds NUMA support for multi-socket servers",
+      "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
+      "score": 117,
+      "comments": 4
     },
     {
-      "title": "Cloudflare will be fully post-quantum in 2027",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "score": 773,
-      "comments": 411
+      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "score": 359,
+      "comments": 88
     },
     {
-      "title": "Laravel for COBOL",
-      "url": "https://github.com/pihedy/laravel-cobol",
-      "score": 393,
-      "comments": 122
-    },
-    {
-      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
-      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
-      "score": 431,
-      "comments": 148
-    },
-    {
-      "title": "Prelude 9B open European model",
-      "url": "https://openeurollm.eu/blog/prelude-announcement",
-      "score": 827,
-      "comments": 207
-    },
-    {
-      "title": "How to hard-fork to save most funds in a quantum emergency (2024)",
-      "url": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
-      "score": 139,
-      "comments": 46
-    },
-    {
-      "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-      "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
-      "score": 184,
-      "comments": 103
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "score": 693,
+      "comments": 346
     }
   ],
   "hf": [
     {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "likes": 3212,
+      "downloads": 12
+    },
+    {
       "id": "Amazon-FMR/Ergo",
       "url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "likes": 2044,
+      "likes": 2138,
       "downloads": 10312
     },
     {
       "id": "baidu/Unlimited-SVG",
       "url": "https://huggingface.co/baidu/Unlimited-SVG",
-      "likes": 1612,
+      "likes": 1711,
       "downloads": 20060
+    },
+    {
+      "id": "unsloth/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "likes": 970,
+      "downloads": 0
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-      "likes": 4045,
+      "likes": 4091,
       "downloads": 300528
-    },
-    {
-      "id": "Qwen/Qwen4-35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "likes": 684,
-      "downloads": 12
     },
     {
       "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "likes": 1178,
+      "likes": 1194,
       "downloads": 962541
     },
     {
       "id": "kandinskylab/Kandinsky-ImageSR-2.0",
       "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-      "likes": 662,
+      "likes": 683,
       "downloads": 7870
     },
     {
       "id": "Lightricks/LTX-2.5",
       "url": "https://huggingface.co/Lightricks/LTX-2.5",
-      "likes": 13949,
+      "likes": 13997,
       "downloads": 3030400
-    },
-    {
-      "id": "ibm-granite/granite-docling-v2-2b",
-      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-      "likes": 425,
-      "downloads": 6054
     }
   ],
   "github": [
     {
       "name": "wrong-nebula/forma",
       "url": "https://github.com/wrong-nebula/forma",
-      "stars": 5450,
+      "stars": 6822,
       "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server"
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
-      "stars": 2325,
+      "stars": 2857,
       "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows."
     },
     {
       "name": "luka0x12/Lyra",
       "url": "https://github.com/luka0x12/Lyra",
-      "stars": 691,
+      "stars": 1140,
       "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the f"
     },
     {
       "name": "RX-003/g1-multiline-research",
       "url": "https://github.com/RX-003/g1-multiline-research",
-      "stars": 449,
-      "desc": "Google One 多商品订阅链路复现笔记：AI 可执行手册 + 踩坑清单"
+      "stars": 649,
+      "desc": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单"
     },
     {
-      "name": "GTA-VI-Port-Download/.github",
-      "url": "https://github.com/GTA-VI-Port-Download/.github",
-      "stars": 400,
-      "desc": "Grand Theft Auto VI takes players to Leonida, a fictional state inspired by Florida, where sun-soaked coastlines meet cr"
+      "name": "sarvarbekabdupattoyev/dictator-win",
+      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "stars": 546,
+      "desc": "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under y"
     },
     {
       "name": "matheusmongarde/zapflow",
       "url": "https://github.com/matheusmongarde/zapflow",
-      "stars": 324,
+      "stars": 339,
       "desc": "🤖 Seu WhatsApp virou CRM. Grátis e open source: atendimento, funil Kanban, Pix, agenda e agentes de IA (Claude, GPT, Ge"
+    },
+    {
+      "name": "VRonGitHub/RustCord",
+      "url": "https://github.com/VRonGitHub/RustCord",
+      "stars": 332,
+      "desc": "Lightweight native Discord client for Windows, Linux and macOS, written in Rust. No Electron, no browser engine."
     },
     {
       "name": "TeacherPinpoint/LocalSend",
       "url": "https://github.com/TeacherPinpoint/LocalSend",
-      "stars": 216,
+      "stars": 215,
       "desc": "Open-source AirDrop alternative. Encrypted device-to-device transfers over the local network — no server, no account, no"
     },
     {
       "name": "ObsidianPacker/Stirling-PDF",
       "url": "https://github.com/ObsidianPacker/Stirling-PDF",
-      "stars": 215,
+      "stars": 214,
       "desc": "Privacy-first PDF toolbox with 50+ tools: merge, split, compress, OCR, convert, sign and redact. Runs 100% locally on Wi"
     },
     {
       "name": "cementostrichsport/Optimizer",
       "url": "https://github.com/cementostrichsport/Optimizer",
-      "stars": 214,
+      "stars": 213,
       "desc": "Portable Windows tweaker: disable telemetry, manage services and startup, remove preinstalled apps, edit hosts, switch D"
-    },
-    {
-      "name": "PrivateInverter/ComfyUI",
-      "url": "https://github.com/PrivateInverter/ComfyUI",
-      "stars": 214,
-      "desc": "Node-based GUI, API and backend for diffusion models. Build image, video and audio pipelines on a graph and run them 100"
     }
   ],
   "ai": [
     {
       "name": "BarrierPupa58/Upscayl",
       "url": "https://github.com/BarrierPupa58/Upscayl",
-      "stars": 214,
+      "stars": 213,
       "desc": "Free AI image upscaler for Windows. Real-ESRGAN models, GPU acceleration and batch mode. Upscale 4× (or 16×) offline wit"
     }
   ],
