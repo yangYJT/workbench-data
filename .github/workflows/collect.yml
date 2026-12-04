@@ -1,0 +1,47 @@
+name: Collect & Publish Workbench Data
+
+# 定时采集最新情报，推送到 GitHub，经 jsDelivr CDN 分发到妙搭看板。
+# 看板本体只发布一次，数据更新走 CDN，不再需要碰妙搭发布。
+on:
+  schedule:
+    # UTC 04:00 = 北京时间 12:00，每天全量采集一次
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Collect latest intel (GitHub / arXiv / HN / PH / HF)
+        run: node scripts/collect_all.mjs 3
+        env:
+          # 境外 runner 通常直连即可；如需代理在 secrets 里配 HTTP_PROXY
+          HTTP_PROXY: ${{ secrets.HTTP_PROXY }}
+
+      - name: Sync digest into data/ (CDN-served path)
+        run: |
+          mkdir -p data
+          cp -f digest_latest.js data/digest.js
+
+      - name: Translate new titles (skip if no Baidu key)
+        run: node scripts/translate.mjs
+        env:
+          BAIDU_FANYI_APPID: ${{ secrets.BAIDU_FANYI_APPID }}
+          BAIDU_FANYI_KEY: ${{ secrets.BAIDU_FANYI_KEY }}
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ digest_latest.js 周报/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "data: collect $(date -u +%Y%m%d)"
+          git push
