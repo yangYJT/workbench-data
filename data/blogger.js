@@ -1,10 +1,18 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "counts": {
     "bloggers": 50,
     "records": 41,
-    "changelog": 49
+    "changelog": 49,
+    "byTrack": {
+      "unclassified": 6,
+      "digital-goods": 4,
+      "knowledge": 7,
+      "dev-product": 19,
+      "short-video": 12,
+      "virtual-human": 2
+    }
   },
   "recent": [
     {
