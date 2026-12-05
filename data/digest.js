@@ -1,7 +1,7 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.digest = {
-  "date": "20261204",
-  "generatedAt": "2026-12-04T13:51:47.798Z",
+  "date": "20261205",
+  "generatedAt": "2026-12-05T12:55:04.049Z",
   "papers": [
     {
       "title": "Agentic Geometric Perception",
@@ -66,320 +66,326 @@ window.WORKBENCH.digest = {
   ],
   "ph": [
     {
-      "title": "SoduWork",
-      "link": "https://www.producthunt.com/products/soduwork",
-      "published": "2026-11-03",
-      "desc": "AI that works for every role Discussion | Link"
+      "title": "Quantum Guard for Mac",
+      "link": "https://www.producthunt.com/products/quantum-guard-for-mac",
+      "published": "2026-12-04",
+      "desc": "Find and fix the post-quantum gaps on your Mac Discussion | Link"
     },
     {
-      "title": "finerd split",
-      "link": "https://www.producthunt.com/products/finerd-split",
-      "published": "2026-11-27",
-      "desc": "An AI agent for splitting expenses in your group chat Discussion | Link"
+      "title": "Toat",
+      "link": "https://www.producthunt.com/products/toat",
+      "published": "2026-12-01",
+      "desc": "AI assistant with its own phone, so you can put yours down Discussion | Link"
     },
     {
-      "title": "Pictory",
-      "link": "https://www.producthunt.com/products/pictory",
-      "published": "2026-11-27",
-      "desc": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link"
+      "title": "Naksa",
+      "link": "https://www.producthunt.com/products/naksa",
+      "published": "2026-12-04",
+      "desc": "Free self-hostable PDF signing, whiteboard & diagram studio Discussion | Link"
     },
     {
-      "title": "Otari by Mozilla AI",
-      "link": "https://www.producthunt.com/products/mozilla-ai",
-      "published": "2026-07-02",
-      "desc": "Every model and tool your agents need Discussion | Link"
+      "title": "Burrow for Mac",
+      "link": "https://www.producthunt.com/products/burrow-for-mac-2",
+      "published": "2026-12-01",
+      "desc": "Finder meets Notion, on your own files Discussion | Link"
     },
     {
-      "title": "Dots for ChatGPT Plus",
-      "link": "https://www.producthunt.com/products/dots-by-openai",
-      "published": "2026-12-03",
-      "desc": "Your always-on AI agent now available on ChatGPT Plus Discussion | Link"
-    },
-    {
-      "title": "Google Search Console AI Insights",
-      "link": "https://www.producthunt.com/products/google",
-      "published": "2026-12-02",
-      "desc": "Track your website's visibility in Google AI Search Discussion | Link"
-    },
-    {
-      "title": "Mikama for Stripe",
-      "link": "https://www.producthunt.com/products/mikama-for-stripe",
+      "title": "ROOTKey MCP",
+      "link": "https://www.producthunt.com/products/rootkey-mcp",
       "published": "2026-11-04",
-      "desc": "Turn your Stripe Dashboard into a full set of books Discussion | Link"
+      "desc": "Connect any AI assistant to ROOTKey, with your permissions Discussion | Link"
     },
     {
-      "title": "Duospot",
-      "link": "https://www.producthunt.com/products/duospot",
-      "published": "2026-12-03",
-      "desc": "Leave a photo in the spot it was taken Discussion | Link"
+      "title": "CybeDefend Open Source",
+      "link": "https://www.producthunt.com/products/cybedefend",
+      "published": "2026-11-09",
+      "desc": "The open source Snyk alternative your coding agent runs Discussion | Link"
     },
     {
-      "title": "Capies",
-      "link": "https://www.producthunt.com/products/capies",
-      "published": "2026-12-03",
-      "desc": "Your desktop companion for a smoother workflow Discussion | Link"
+      "title": "SHOTCOUNT",
+      "link": "https://www.producthunt.com/products/shotcount",
+      "published": "2026-11-29",
+      "desc": "AI that counts every basketball shot, live, from your phone Discussion | Link"
     },
     {
-      "title": "Zeniscan",
-      "link": "https://www.producthunt.com/products/zeniscan",
-      "published": "2026-11-27",
-      "desc": "Accessibility risk scan & AI agent readiness, in 5 minutes Discussion | Link"
+      "title": "Backup Atlas",
+      "link": "https://www.producthunt.com/products/backup-atlas",
+      "published": "2026-11-30",
+      "desc": "Menu-bar companion for Apple's Time Machine Discussion | Link"
+    },
+    {
+      "title": "Catchy 2.0",
+      "link": "https://www.producthunt.com/products/catchy",
+      "published": "2026-11-22",
+      "desc": "The Pomodoro timer for Figma that turns focus into Pokémon Discussion | Link"
+    },
+    {
+      "title": "Marsell",
+      "link": "https://www.producthunt.com/products/marsell",
+      "published": "2026-10-26",
+      "desc": "Content, marketing and sales on autopilot Discussion | Link"
     }
   ],
   "showhn": [
     {
-      "title": "Show HN: Everglow – a private AI journal for iPhone that cites your own entries",
-      "url": "https://apps.apple.com/us/app/everglow-ai-journal-diary/id6775044981",
-      "score": 3,
-      "comments": 1
+      "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+      "url": "https://github.com/weavon/weavon",
+      "score": 323,
+      "comments": 138
     },
     {
-      "title": "Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
-      "url": "https://playground.archlang.uk/",
-      "score": 252,
-      "comments": 67
+      "title": "Show HN: ChainYourMac – a scrolling window manager for macOS",
+      "url": "https://chainyourmac.com/",
+      "score": 4,
+      "comments": 0
     },
     {
-      "title": "Show HN: Custom X64-86 Operating System Written from Scratch",
-      "url": "https://github.com/adriantips/boltossource",
-      "score": 52,
-      "comments": 28
+      "title": "Show HN: AI tools that run in browser via WebGPU with no uploads",
+      "url": "https://offlaneai.com/",
+      "score": 34,
+      "comments": 17
+    },
+    {
+      "title": "Show HN: SealBook – run a whole investigation from raw files to signed findings",
+      "url": "https://sealbook.org/",
+      "score": 5,
+      "comments": 0
+    },
+    {
+      "title": "Show HN: GitVolt 2.0, rewritten using GPUI for massive performance improvements",
+      "url": "https://gitvolt.com/",
+      "score": 4,
+      "comments": 0
+    },
+    {
+      "title": "Show HN: Rust Commander",
+      "url": "https://github.com/hbbio/rc",
+      "score": 7,
+      "comments": 3
     },
     {
       "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
       "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
-      "score": 275,
-      "comments": 89
+      "score": 282,
+      "comments": 92
+    },
+    {
+      "title": "Show HN: SDF World – Exploring and editing a soft 3D world in Rust and WebGPU",
+      "url": "https://www.tomhutman.nl/sdf-world/",
+      "score": 6,
+      "comments": 0
+    },
+    {
+      "title": "Show HN: Plastic disk force chain simulator",
+      "url": "https://forcechains.jkool.dev/",
+      "score": 27,
+      "comments": 9
     },
     {
       "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
       "url": "https://github.com/giovantenne/nixorium",
-      "score": 144,
+      "score": 147,
       "comments": 52
-    },
-    {
-      "title": "Show HN: Taskusanakirja – fastest Finnish to English dictionary",
-      "url": "https://taskusanakirja.com/",
-      "score": 3,
-      "comments": 0
-    },
-    {
-      "title": "Show HN: Simulating a 1975 dungeon board game to fix its class balance",
-      "url": "https://github.com/someben/dungeon-bang",
-      "score": 121,
-      "comments": 47
-    },
-    {
-      "title": "Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator",
-      "url": "https://arktype.io/docs/blog/3.0",
-      "score": 46,
-      "comments": 13
-    },
-    {
-      "title": "Show HN: Even More Gestures – Mac trackpad gestures with presets for 60 apps",
-      "url": "https://github.com/parterburn/even-more-gestures",
-      "score": 23,
-      "comments": 5
-    },
-    {
-      "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
-      "url": "https://guitarist.tools",
-      "score": 181,
-      "comments": 56
     }
   ],
   "hn": [
     {
-      "title": "Why Aren't We Working Less?",
-      "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
-      "score": 29,
-      "comments": 7
+      "title": "Attention Costs $100k",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "score": 250,
+      "comments": 107
     },
     {
-      "title": "How I almost found the eMudhra d=4 Private Key",
-      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
-      "score": 200,
-      "comments": 35
+      "title": "Google Play Integrity locks out alternative operating systems",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "score": 363,
+      "comments": 139
     },
     {
-      "title": "An OS with no threads: The Actor Model",
-      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
-      "score": 124,
+      "title": "California to require businesses to provide customers with human support",
+      "url": "https://calmatters.digitaldemocracy.org/bills/b-29278",
+      "score": 150,
+      "comments": 68
+    },
+    {
+      "title": "My OpenAI Dot made a discovery without me asking",
+      "url": "https://echo.ls/dots-cwc/",
+      "score": 658,
+      "comments": 322
+    },
+    {
+      "title": "BetterSPICE is a free, open-source SPICE circuit simulator",
+      "url": "https://bspicesim.com/",
+      "score": 149,
+      "comments": 40
+    },
+    {
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "score": 84,
+      "comments": 33
+    },
+    {
+      "title": "What broke when I enabled PQC for Git and SSH",
+      "url": "https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f",
+      "score": 144,
       "comments": 55
     },
     {
-      "title": "Avoiding embarrassment is getting expensive",
-      "url": "https://tornikeo.com/avoiding-embarrassment/",
-      "score": 207,
-      "comments": 120
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "url": "https://an.dywa.ng/ecc.html",
+      "score": 924,
+      "comments": 630
     },
     {
-      "title": "Keeping HTTPS Connections Safe in Chrome",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-      "score": 352,
-      "comments": 189
+      "title": "NSA, NIST, and post-quantum cryptography",
+      "url": "https://blog.cr.yp.to/20220805-nsa.html",
+      "score": 124,
+      "comments": 17
     },
     {
-      "title": "Got PQC?",
-      "url": "https://www.gotpqc.com",
-      "score": 25,
-      "comments": 7
+      "title": "FreeHand",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "score": 107,
+      "comments": 49
     },
     {
-      "title": "How far behind are open-weight models?",
-      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-      "score": 720,
-      "comments": 570
+      "title": "Making cement in seconds just needs a big microwave",
+      "url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
+      "score": 47,
+      "comments": 22
     },
     {
-      "title": "Rex is now available to everyone",
-      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
-      "score": 941,
-      "comments": 326
-    },
-    {
-      "title": "Intellectual Debt After Generative AI",
-      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-      "score": 254,
-      "comments": 213
-    },
-    {
-      "title": "Memtest86+ v9.10 adds NUMA support for multi-socket servers",
-      "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
-      "score": 117,
-      "comments": 4
-    },
-    {
-      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-      "score": 359,
-      "comments": 88
-    },
-    {
-      "title": "I quit big tech to build with AI",
-      "url": "https://drawsolve.com/blog/building-with-ai",
-      "score": 693,
-      "comments": 346
+      "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+      "url": "https://andonlabs.com/evals/mmm-bench",
+      "score": 168,
+      "comments": 102
     }
   ],
   "hf": [
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "likes": 3212,
-      "downloads": 12
+      "likes": 4773,
+      "downloads": 63617
     },
     {
       "id": "Amazon-FMR/Ergo",
       "url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "likes": 2138,
-      "downloads": 10312
+      "likes": 2302,
+      "downloads": 20274
     },
     {
       "id": "baidu/Unlimited-SVG",
       "url": "https://huggingface.co/baidu/Unlimited-SVG",
-      "likes": 1711,
-      "downloads": 20060
+      "likes": 1866,
+      "downloads": 24016
     },
     {
       "id": "unsloth/Qwen4-35B-A3B-GGUF",
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "likes": 970,
-      "downloads": 0
+      "likes": 1614,
+      "downloads": 7423061
     },
     {
       "id": "thinkingmachines/Inkling-2-Mini",
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-      "likes": 4091,
-      "downloads": 300528
+      "likes": 3966,
+      "downloads": 335645
     },
     {
       "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "likes": 1194,
-      "downloads": 962541
+      "likes": 1258,
+      "downloads": 1100607
     },
     {
       "id": "kandinskylab/Kandinsky-ImageSR-2.0",
       "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-      "likes": 683,
-      "downloads": 7870
+      "likes": 739,
+      "downloads": 9381
     },
     {
-      "id": "Lightricks/LTX-2.5",
-      "url": "https://huggingface.co/Lightricks/LTX-2.5",
-      "likes": 13997,
-      "downloads": 3030400
+      "id": "ibm-granite/granite-docling-v2-2b",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "likes": 522,
+      "downloads": 10472
     }
   ],
   "github": [
     {
-      "name": "wrong-nebula/forma",
-      "url": "https://github.com/wrong-nebula/forma",
-      "stars": 6822,
-      "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server"
-    },
-    {
-      "name": "mxhm11cr/WSM",
-      "url": "https://github.com/mxhm11cr/WSM",
-      "stars": 2857,
-      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows."
-    },
-    {
-      "name": "luka0x12/Lyra",
-      "url": "https://github.com/luka0x12/Lyra",
-      "stars": 1140,
-      "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the f"
-    },
-    {
       "name": "RX-003/g1-multiline-research",
       "url": "https://github.com/RX-003/g1-multiline-research",
-      "stars": 649,
+      "stars": 800,
       "desc": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单"
     },
     {
       "name": "sarvarbekabdupattoyev/dictator-win",
       "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
-      "stars": 546,
+      "stars": 755,
       "desc": "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under y"
     },
     {
-      "name": "matheusmongarde/zapflow",
-      "url": "https://github.com/matheusmongarde/zapflow",
-      "stars": 339,
-      "desc": "🤖 Seu WhatsApp virou CRM. Grátis e open source: atendimento, funil Kanban, Pix, agenda e agentes de IA (Claude, GPT, Ge"
+      "name": "rinbayconra1977/mit-institute-free-ai-api",
+      "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+      "stars": 620,
+      "desc": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-c"
     },
     {
-      "name": "VRonGitHub/RustCord",
-      "url": "https://github.com/VRonGitHub/RustCord",
-      "stars": 332,
-      "desc": "Lightweight native Discord client for Windows, Linux and macOS, written in Rust. No Electron, no browser engine."
+      "name": "okimesem1983/blender-ai-mcp-addon",
+      "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "stars": 613,
+      "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude"
     },
     {
-      "name": "TeacherPinpoint/LocalSend",
-      "url": "https://github.com/TeacherPinpoint/LocalSend",
-      "stars": 215,
-      "desc": "Open-source AirDrop alternative. Encrypted device-to-device transfers over the local network — no server, no account, no"
+      "name": "DimitriFourny/vibeOS",
+      "url": "https://github.com/DimitriFourny/vibeOS",
+      "stars": 477,
+      "desc": "From-scratch arm64 OS in Rust with a desktop, written entirely by LLMs. Zero dependencies, 739 KiB kernel."
     },
     {
-      "name": "ObsidianPacker/Stirling-PDF",
-      "url": "https://github.com/ObsidianPacker/Stirling-PDF",
-      "stars": 214,
-      "desc": "Privacy-first PDF toolbox with 50+ tools: merge, split, compress, OCR, convert, sign and redact. Runs 100% locally on Wi"
+      "name": "viante-ai/free-face-recognition",
+      "url": "https://github.com/viante-ai/free-face-recognition",
+      "stars": 373,
+      "desc": "face recognition, face recognition sdk, face detection, face match, face attributes, open source face recognition"
     },
     {
-      "name": "cementostrichsport/Optimizer",
-      "url": "https://github.com/cementostrichsport/Optimizer",
-      "stars": 213,
-      "desc": "Portable Windows tweaker: disable telemetry, manage services and startup, remove preinstalled apps, edit hosts, switch D"
+      "name": "xikhar/pixelcore",
+      "url": "https://github.com/xikhar/pixelcore",
+      "stars": 348,
+      "desc": "An Agent Skill for making pixel art games and animations"
+    },
+    {
+      "name": "naziraseraezra/Gta6-port",
+      "url": "https://github.com/naziraseraezra/Gta6-port",
+      "stars": 320,
+      "desc": "Fork of KytyPS5 focused on running GTA 6 on PC. Persistent shader cache, async compilation, lean Vulkan 1.3 renderer and"
+    },
+    {
+      "name": "CabbirdAP/Kibo",
+      "url": "https://github.com/CabbirdAP/Kibo",
+      "stars": 227,
+      "desc": "《蓝色星原: 旅谣》开源辅助工具 by Cabbird Team"
+    },
+    {
+      "name": "user-4401/warren-buffett-archive",
+      "url": "https://github.com/user-4401/warren-buffett-archive",
+      "stars": 222,
+      "desc": "Warren E. Buffett Communications Archive (1951-2026)"
     }
   ],
   "ai": [
     {
-      "name": "BarrierPupa58/Upscayl",
-      "url": "https://github.com/BarrierPupa58/Upscayl",
-      "stars": 213,
-      "desc": "Free AI image upscaler for Windows. Real-ESRGAN models, GPU acceleration and batch mode. Upscale 4× (or 16×) offline wit"
+      "name": "Oiltheexemplify/ai-crypto-signals",
+      "url": "https://github.com/Oiltheexemplify/ai-crypto-signals",
+      "stars": 180,
+      "desc": "AI crypto signal bot for Windows. Real time entries, take profit and stop loss for BTC, ETH and top altcoins. Works as a"
+    },
+    {
+      "name": "Onyxoacolander/ai-image-upscaler",
+      "url": "https://github.com/Onyxoacolander/ai-image-upscaler",
+      "stars": 178,
+      "desc": "Free AI image upscaler for Windows. Upscale photos up to 4x with a local model. No cloud, no upload limits, no account."
     }
   ],
   "errors": []
