@@ -2,7 +2,9 @@ window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.sources = {
   updated: "2026-12-06",
   items: [
-    { id: "arxiv", name: "arXiv（六分类）", type: "论文", intro: "AI/CL/CV/LG/SE/HC 六分类最新预印本，抓取摘要与项目页链接。", url: "https://arxiv.org", access: "直连", cadence: "每天 12:00", daily: "六分类各 6 篇/次", status: "启用", lastFetch: "2026-12-06", signals: 32, compliance: "低" },
+    { id: "arxiv", name: "arXiv（六分类）", type: "论文", intro: "AI/CL/CV/LG/SE/HC 六分类最新预印本，抓取摘要与项目页链接。", url: "https://arxiv.org", access: "直连", cadence: "每天 12:00", daily: "六分类各 10 篇/次", status: "启用", lastFetch: "2026-12-06", signals: 60, compliance: "低" },
+    { id: "hn-hot-papers", name: "HN 社区热议（论文）", type: "论文", intro: "Hacker News 上讨论度最高的 arXiv 论文，按 HN 分数排三档：今年 / 近 3 月 / 近 1 月；再批量回填 arXiv 元数据。不编造引用数。", url: "https://hn.algolia.com", access: "直连（API）", cadence: "每天 12:00", daily: "约 47 条/次（月 12 + 3 月 15 + 年 20）", status: "启用", lastFetch: "2026-12-06", signals: 47, compliance: "低" },
+    { id: "skill-collections", name: "Skill 合集挖掘", type: "Skill", intro: "枚举合集仓库 skills/ 子目录 + 解析 awesome 列表 README，按关键词自动分类（编程/研究/设计/写作/数据/自动化/商业/通用），去重聚合。", url: "https://github.com", access: "直连（GitHub API）", cadence: "每天 12:00", daily: "去重后约 200 个", status: "启用", lastFetch: "2026-12-06", signals: 200, compliance: "低" },
     { id: "crunchbase", name: "Crunchbase News", type: "风投 / 融资", intro: "全球创业融资新闻与周度大额融资盘点。", url: "https://news.crunchbase.com", access: "直连（RSS）", cadence: "每天 12:00", daily: "约 8 条/次", status: "启用", lastFetch: "2026-12-06", signals: 8, compliance: "低" },
     { id: "techcrunch", name: "TechCrunch Startups", type: "风投 / 创业", intro: "创业公司动态、融资、退出。", url: "https://techcrunch.com/category/startups/", access: "直连（RSS）", cadence: "每天 12:00", daily: "约 8 条/次", status: "启用", lastFetch: "2026-12-06", signals: 8, compliance: "低" },
     { id: "hn-funding", name: "HN 融资关键词", type: "风投 / 融资", intro: "Hacker News 上关于融资的故事（Algolia 搜索）。", url: "https://hn.algolia.com", access: "直连（API）", cadence: "每天 12:00", daily: "约 10 条/次", status: "启用", lastFetch: "2026-12-06", signals: 10, compliance: "低" },

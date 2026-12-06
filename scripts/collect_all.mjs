@@ -64,7 +64,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ============ 1. 论文：arXiv 六分类（串行，避免限流） ============
 const ARXIV_CATS = ['cs.AI', 'cs.CL', 'cs.CV', 'cs.LG', 'cs.SE', 'cs.HC'];
 async function fetchArxivCat(cat) {
-  const url = `http://export.arxiv.org/api/query?search_query=cat:${cat}&sortBy=submittedDate&sortOrder=descending&max_results=6`;
+  const url = `http://export.arxiv.org/api/query?search_query=cat:${cat}&sortBy=submittedDate&sortOrder=descending&max_results=10`;
   const xml = await getText(url);
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => {
     const e = m[1];
@@ -75,7 +75,7 @@ async function fetchArxivCat(cat) {
       title: pick(e, 'title'),
       link: pick(e, 'id'),
       published: pick(e, 'published').slice(0, 10),
-      summary: pick(e, 'summary').slice(0, 700),
+      summary: pick(e, 'summary').slice(0, 500),
       cats,
       projectUrl: pm ? pm[0] : '',
       primaryCat: cat,
@@ -97,6 +97,60 @@ const papers = papersRaw.filter((p) => {
   seenPaper.add(k);
   return true;
 });
+
+// ============ 1b. 社区热议论文：HN Algolia（arxiv 链接按分数）三时间窗 ============
+// 热度信号选型：S2 被限流(429)、Reddit/PapersWithCode 直连不通，HN Algolia 实测稳定直连。
+// 用"社区讨论度"作热度，不编造引用数；每条再批量回填 arXiv 元数据（标题/分类/摘要/项目页）。
+function hnHotArxiv(days, topN) {
+  const sinceTs = Math.floor((Date.now() - days * 86400000) / 1000);
+  return safe(`HN 热议 ${days}d`, async () => {
+    const j = await getJSON(`https://hn.algolia.com/api/v1/search?query=arxiv.org&tags=story&numericFilters=created_at_i%3E${sinceTs},points%3E0&hitsPerPage=200`);
+    const seen = new Set();
+    const out = [];
+    for (const h of (j.hits || [])) {
+      const url = h.url || '';
+      const m = url.match(/arxiv\.org\/abs\/([^\s?#]+)/);
+      if (!m) continue;
+      const id = m[1].replace(/v\d+$/, '');
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push({ arxivId: id, title: h.title || '', link: url, points: h.points || 0, comments: h.num_comments || 0, hnUrl: `https://news.ycombinator.com/item?id=${h.objectID}`, hnDate: (h.created_at || '').slice(0, 10) });
+    }
+    return out.sort((a, b) => b.points - a.points).slice(0, topN);
+  }, []);
+}
+const [hotMonth, hot3Month, hotYear] = await Promise.all([
+  hnHotArxiv(30, 12), hnHotArxiv(90, 15), hnHotArxiv(365, 20),
+]);
+const hotIds = [...new Set([...hotMonth, ...hot3Month, ...hotYear].map((p) => p.arxivId).filter(Boolean))];
+async function fetchArxivMeta(ids) {
+  const meta = {};
+  for (let i = 0; i < ids.length; i += 40) {
+    const chunk = ids.slice(i, i + 40);
+    const xml = await safe(`arXiv meta ${i / 40}`, () => getText(`http://export.arxiv.org/api/query?id_list=${chunk.join(',')}&max_results=${chunk.length}`), '');
+    if (!xml) continue;
+    for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+      const e = m[1];
+      const idm = (pick(e, 'id') || '').match(/abs\/([^\s?#]+)/);
+      const id = idm ? idm[1].replace(/v\d+$/, '') : '';
+      if (!id) continue;
+      const cats = [...e.matchAll(/<category term="([^"]+)"/g)].map((x) => x[1]);
+      const comment = pick(e, 'arxiv:comment');
+      const pm = comment.match(/https?:\/\/[^\s,;]+/);
+      meta[id] = { title: pick(e, 'title'), published: pick(e, 'published').slice(0, 10), summary: pick(e, 'summary').slice(0, 400), cats, projectUrl: pm ? pm[0] : '' };
+    }
+    await sleep(1200);
+  }
+  return meta;
+}
+const hotMeta = hotIds.length ? await fetchArxivMeta(hotIds) : {};
+const withHotMeta = (list) => list.map((p) => {
+  const m = hotMeta[p.arxivId] || {};
+  return { ...p, title: m.title || p.title, published: m.published || p.hnDate, cats: m.cats || [], summary: m.summary || '', projectUrl: m.projectUrl || '' };
+});
+const papersHotMonth = withHotMeta(hotMonth);
+const papersHot3Month = withHotMeta(hot3Month);
+const papersHotYear = withHotMeta(hotYear);
 
 // ============ 2. GitHub 工具 ============
 async function githubSearch(q, perPage) {
@@ -180,7 +234,7 @@ const skillsReal = await safe('anthropics/skills', async () => {
 // ============ 8. Skill 候选发现（垃圾过滤，只进候选池） ============
 const seenSkill = new Set();
 const skillCandidates = await safe('Skill 候选发现', async () => {
-  const qs = ['topic:claude-skills', 'topic:agent-skills', 'topic:mcp-server'];
+  const qs = ['topic:claude-skills', 'topic:agent-skills', 'topic:mcp-server', 'topic:claude-code-skills', 'awesome claude skills'];
   const all = [];
   for (const q of qs) {
     const items = await githubSearch(q, 10).catch(() => []);
@@ -189,11 +243,93 @@ const skillCandidates = await safe('Skill 候选发现', async () => {
   }
   return all
     .filter((r) => r.description && !JUNK.test(r.description) && !JUNK.test(r.full_name))
-    .filter((r) => r.stargazers_count >= 200 && r.stargazers_count <= 80000) // 剔除 100 名开外的刷星异常仓库
+    .filter((r) => r.stargazers_count >= 200 && r.stargazers_count <= 80000) // 剔除刷星异常仓库
     .filter((r) => (seenSkill.has(r.full_name) ? false : (seenSkill.add(r.full_name), true)))
-    .slice(0, 20)
+    .slice(0, 25)
     .map((r) => ({ name: r.full_name, url: r.html_url, stars: r.stargazers_count, desc: (r.description || '').slice(0, 120), updated: (r.pushed_at || '').slice(0, 10) }));
 });
+
+// ============ 8b. Skill 合集挖掘 + 分类（进一步挖深，不止列仓库名） ============
+const SKILL_CATS = {
+  dev: '编程开发', research: '研究分析', design: '设计创意', writing: '写作内容',
+  data: '数据处理', automation: '自动化', business: '商业变现', general: '通用其他',
+};
+function inferSkillCategory(name, desc, repo, heading) {
+  const s = `${name} ${desc} ${repo} ${heading || ''}`.toLowerCase();
+  if (/design|artistic|clay|brutal|bento|figma|art direction|视觉|设计|\bui\b|\bux\b/.test(s)) return 'design';
+  if (/research|paper|arxiv|academic|literature|综述|研究|论文/.test(s)) return 'research';
+  if (/write|writing|content|blog|copywr|文案|写作|内容/.test(s)) return 'writing';
+  if (/\bdata\b|sql|analytics|chart|excel|csv|数据|分析/.test(s)) return 'data';
+  if (/test|debug|refactor|typescript|\bpython\b|\bjava\b|\brust\b|dotnet|\.net|coding|代码|编程/.test(s)) return 'dev';
+  if (/deploy|\bops\b|automate|workflow|cron|运维|自动化/.test(s)) return 'automation';
+  if (/market|seo|sale|money|business|变现|营销|商业/.test(s)) return 'business';
+  return 'general';
+}
+// 有 skills/ 子目录的合集仓库：枚举每个子目录 = 一个独立技能
+const SKILL_DIR_COLLECTIONS = [
+  { repo: 'anthropics/skills', path: 'skills' },
+  { repo: 'bergside/awesome-design-skills', path: 'skills' },
+  { repo: 'Leonxlnx/taste-skill', path: 'skills' },
+];
+async function fetchSkillDirs(repo, subpath) {
+  return safe(`skills dir ${repo}`, async () => {
+    const j = await getJSON(`https://api.github.com/repos/${repo}/contents/${subpath}`, GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {});
+    return (j || []).filter((x) => x.type === 'dir' && !x.name.startsWith('.')).map((x) => ({
+      name: x.name, url: `https://github.com/${repo}/tree/main/${subpath}/${x.name}`, repo, source: 'collection',
+    }));
+  }, []);
+}
+// awesome 列表仓库：README 按 ## / ### 分类，解析其中的 github 链接 = 技能条目
+const AWESOME_READMES = ['VoltAgent/awesome-agent-skills', 'ComposioHQ/awesome-claude-skills', 'sickn33/agentic-awesome-skills'];
+function parseAwesomeReadme(md, repo) {
+  const lines = md.split(/\r?\n/);
+  const out = [];
+  let l2 = '', l3 = '';
+  const skipSec = /sponsor|security notice|contributing|license|thanks|quality standard|table of contents/i;
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.*)$/);
+    if (h2) { l2 = h2[1].replace(/[#*]/g, '').trim(); l3 = ''; continue; }
+    const h3 = line.match(/^###\s+(.*)$/);
+    if (h3) { l3 = h3[1].replace(/[#*]/g, '').trim(); continue; }
+    if (skipSec.test(l2)) continue;
+    const m = line.match(/^\s*[-*]\s+\[([^\]]+)\]\((https?:\/\/[^)]+)\)/);
+    if (!m) continue;
+    const url = m[2].trim();
+    if (!/github\.com/i.test(url)) continue;
+    out.push({ name: m[1].trim(), url, repo, source: 'awesome', heading: [l2, l3].filter(Boolean).join(' / ') });
+    if (out.length >= 60) break;
+  }
+  return out;
+}
+async function fetchAwesome(repo) {
+  return safe(`awesome readme ${repo}`, async () => {
+    const j = await getJSON(`https://api.github.com/repos/${repo}/readme`, GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {});
+    const md = Buffer.from(j.content, 'base64').toString('utf8');
+    return parseAwesomeReadme(md, repo);
+  }, []);
+}
+const [dirResults, awesomeResults] = await Promise.all([
+  Promise.all(SKILL_DIR_COLLECTIONS.map((c) => fetchSkillDirs(c.repo, c.path))),
+  Promise.all(AWESOME_READMES.map(fetchAwesome)),
+]);
+const skillsRawAll = [
+  ...dirResults.flat(),
+  ...awesomeResults.flat(),
+  ...skillCandidates.map((c) => ({ name: c.name, url: c.url, repo: c.name, source: 'candidate', stars: c.stars, desc: c.desc })),
+];
+const seenSkillAll = new Set();
+const skillsAll = skillsRawAll.filter((s) => {
+  if (!s.name) return false;
+  const k = s.name.toLowerCase();
+  if (seenSkillAll.has(k)) return false;
+  seenSkillAll.add(k);
+  return true;
+}).slice(0, 220).map((s) => {
+  const cat = inferSkillCategory(s.name, s.desc || '', s.repo || '', s.heading || '');
+  return { name: s.name, url: s.url, repo: s.repo || '', category: cat, categoryName: SKILL_CATS[cat], source: s.source || '', stars: s.stars, desc: (s.desc || '').slice(0, 120) };
+});
+const skillCountsByCat = {};
+for (const s of skillsAll) skillCountsByCat[s.category] = (skillCountsByCat[s.category] || 0) + 1;
 
 // ============ 9. 30 天归档合并 ============
 function loadArchive() {
@@ -215,6 +351,7 @@ function mergeKeep(arr, incoming, keyFn) {
       old.lastSeen = today;
       if (it.stars != null) old.stars = it.stars;
       if (it.starDelta != null) old.starDelta = it.starDelta;
+      if (it.category) { old.category = it.category; old.categoryName = it.categoryName; if (it.repo) old.repo = it.repo; }
     } else {
       map.set(k, { ...it, firstSeen: today, lastSeen: today });
     }
@@ -227,7 +364,7 @@ const mergedPapers = mergeKeep(prev.papers, papers.map((p) => ({
   title: p.title, link: p.link, published: p.published,
   summary: p.summary.slice(0, 400), cats: p.cats, projectUrl: p.projectUrl, primaryCat: p.primaryCat,
 })), (p) => p.link);
-const mergedSkills = mergeKeep(prev.skills, skillsReal.map((s) => ({ name: s.name, url: s.url })), (s) => s.name);
+const mergedSkills = mergeKeep(prev.skills, skillsAll.map((s) => ({ name: s.name, url: s.url, category: s.category, categoryName: s.categoryName, repo: s.repo })), (s) => s.name);
 const mergedFunding = mergeKeep(prev.funding, funding.map((f) => ({
   title: f.title, link: f.link, date: f.date, desc: f.desc || '', source: f.source,
 })), (f) => f.link);
@@ -241,6 +378,16 @@ L.push(`分类命中：${Object.entries(papersByCat).map(([k, v]) => `${k}(${v})
 for (const p of papers) L.push(`- [${p.title}](${p.link}) · ${p.published} · ${p.cats.join(',')}${p.projectUrl ? ` · [项目页](${p.projectUrl})` : ''}`, `  - 摘要：${p.summary.slice(0, 240)}${p.summary.length > 240 ? '…' : ''}`);
 if (!papers.length) L.push('- 本次未取到');
 L.push('');
+L.push('## 一补、社区热议论文（HN 讨论度 · 不编造引用数）', '');
+const hotBlock = (title, list) => {
+  L.push(`### ${title}（${list.length}）`);
+  for (const p of list) L.push(`- [${p.title}](${p.link}) · ${p.published} · 🔥${p.points}pt ${p.comments}💬 · ${(p.cats || []).join(',')}${p.projectUrl ? ` · [项目页](${p.projectUrl})` : ''}`);
+  if (!list.length) L.push('- 本次未取到');
+  L.push('');
+};
+hotBlock('今年最火', papersHotYear);
+hotBlock('近 3 个月热议', papersHot3Month);
+hotBlock('近 1 个月热议', papersHotMonth);
 L.push('## 二、风投 / 创业思路', '');
 L.push('### Crunchbase News');
 for (const f of crunchbaseItems) L.push(`- [${f.title}](${f.link}) · ${f.date}`);
@@ -270,7 +417,15 @@ for (const s of skillsReal) L.push(`- [${s.name}](${s.url})`);
 if (!skillsReal.length) L.push('- 本次未取到');
 L.push('', `### GitHub 候选发现（${skillCandidates.length}，需人工确认）`);
 for (const s of skillCandidates) L.push(`- [${s.name}](${s.url}) ★${s.stars} — ${s.desc}`);
-L.push('');
+L.push('', `### 全部技能（按分类 · 共 ${skillsAll.length}，去重后）`, '');
+for (const cat of Object.keys(SKILL_CATS)) {
+  const list = skillsAll.filter((s) => s.category === cat);
+  if (!list.length) continue;
+  L.push(`**${SKILL_CATS[cat]}（${list.length}）**`);
+  for (const s of list.slice(0, 40)) L.push(`- [${s.name}](${s.url})${s.stars ? ` ★${s.stars}` : ''}${s.repo && s.repo !== s.name ? ` · ${s.repo}` : ''}`);
+  if (list.length > 40) L.push(`  - …另有 ${list.length - 40} 个，详见看板`);
+  L.push('');
+}
 L.push('## 六、模型（Hugging Face Trending）');
 for (const m of hfItems) L.push(`- [${m.id}](${m.url}) · ${m.likes} 赞 · ${m.downloads} 下载`);
 if (!hfItems.length) L.push('- 本次未取到（直连超时，需代理）');
@@ -292,6 +447,9 @@ const payload = {
   generatedAt: now.toISOString(),
   papers,
   papersByCat,
+  papersHotMonth,
+  papersHot3Month,
+  papersHotYear,
   funding,
   ph: phItems,
   showhn: showItems.map((s) => ({ title: s.title, url: s.url || `https://news.ycombinator.com/item?id=${s.id}`, score: s.score, comments: s.descendants || 0 })),
@@ -301,17 +459,20 @@ const payload = {
   ai: extraAI.map((r) => ({ name: r.full_name, url: r.html_url, stars: r.stargazers_count, desc: (r.description || '').slice(0, 120) })),
   skillsReal,
   skillCandidates,
+  skillsAll,
+  skillCountsByCat,
   errors,
 };
-fs.writeFileSync(LATEST_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digest = ${JSON.stringify(payload, null, 2)};\n`, 'utf8');
+fs.writeFileSync(LATEST_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digest = ${JSON.stringify(payload)};\n`, 'utf8');
 
 // ============ 12. 输出 digest_archive.js（30 天） ============
 const archivePayload = { updated: today, papers: mergedPapers, skills: mergedSkills, funding: mergedFunding };
 fs.writeFileSync(ARCHIVE_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digestArchive = ${JSON.stringify(archivePayload)};\n`, 'utf8');
 const archiveKB = (fs.statSync(ARCHIVE_JS).size / 1024).toFixed(1);
 
+const digestKB = (fs.statSync(LATEST_JS).size / 1024).toFixed(1);
 console.log(`已生成：${outFile}`);
-console.log(`论文 ${papers.length}（分类 ${JSON.stringify(papersByCat)}）· 风投 ${funding.length}（CB ${crunchbaseItems.length}/TC ${techcrunchItems.length}/HN ${hnFunding.length}）· PH ${phItems.length} · ShowHN ${showItems.length} · HN ${hnItems.length} · HF ${hfItems.length} · GitHub ${mainList.length}+${extraAI.length}`);
-console.log(`Skill：真实 ${skillsReal.length} · 候选 ${skillCandidates.length}`);
-console.log(`归档：论文 ${mergedPapers.length} / skill ${mergedSkills.length} / 风投 ${mergedFunding.length} · ${archiveKB}KB`);
+console.log(`论文最新 ${papers.length}（分类 ${JSON.stringify(papersByCat)}）· 热议 年${papersHotYear.length}/3月${papersHot3Month.length}/月${papersHotMonth.length} · 风投 ${funding.length} · PH ${phItems.length} · ShowHN ${showItems.length} · HN ${hnItems.length} · HF ${hfItems.length} · GitHub ${mainList.length}+${extraAI.length}`);
+console.log(`Skill：官方 ${skillsReal.length} · 候选 ${skillCandidates.length} · 合集挖掘+分类共 ${skillsAll.length}（${JSON.stringify(skillCountsByCat)}）`);
+console.log(`归档：论文 ${mergedPapers.length} / skill ${mergedSkills.length} / 风投 ${mergedFunding.length} · ${archiveKB}KB · digest ${digestKB}KB`);
 if (errors.length) console.log('失败源：' + errors.join('；'));
