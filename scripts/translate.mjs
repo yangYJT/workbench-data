@@ -78,6 +78,9 @@ missing.forEach((r, i) => { merged[r.url] = (dst[i] || r.title).trim(); });
 const ordered = {};
 Object.keys(merged).sort().forEach((k) => { ordered[k] = merged[k]; });
 const body = Object.entries(ordered).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n');
-const out = `// 中文翻译：自动生成（百度翻译）+ 人工补写；原文始终保留，展开可见。\nwindow.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.zh = {\n  title: {\n${body}\n  }\n};\n`;
+// 保留 abstract 摘要字典（由 translate_abstracts.mjs 维护），避免标题翻译覆盖丢失
+const absMap = ((loadJs('translations.js').zh || {}).abstract) || {};
+const absBody = Object.keys(absMap).sort().map((k) => `    ${JSON.stringify(k)}: ${JSON.stringify(absMap[k])}`).join(',\n');
+const out = `// 中文翻译：自动生成（百度翻译）+ 人工补写；abstract 为 MyMemory 机翻；原文始终保留，展开可见。\nwindow.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.zh = {\n  title: {\n${body}\n  },\n  abstract: {\n${absBody}\n  }\n};\n`;
 fs.writeFileSync(path.join(DATA, 'translations.js'), out, 'utf8');
 console.log(`已翻译 ${missing.length} 条，translations.js 现共 ${Object.keys(ordered).length} 条`);

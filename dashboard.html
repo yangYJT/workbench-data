@@ -137,6 +137,12 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .cat-row .ct{width:30px;text-align:right;color:#9aa4b1;flex-shrink:0}
 .hot-meta{display:inline-block;font-size:10.5px;color:#fbbf24;margin-right:6px;font-weight:700}
 .skill-cat-tag{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(96,165,250,.12);color:var(--blue);margin-left:6px;vertical-align:middle}
+.ind-tag{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(245,158,11,.12);color:#f5b04c;margin-left:6px;vertical-align:middle}
+.abs-zh{color:#d7dde3;line-height:1.75}
+.en-abs{margin:4px 0}
+.en-abs>summary{cursor:pointer;font-size:11px;color:#6b7280}
+.en-abs p{color:#9aa3ad;font-size:12px;line-height:1.6}
+.chip-label{font-size:11px;color:#6b7280;margin-right:2px}
 </style>
 </head>
 <body>
@@ -330,6 +336,7 @@ const sources = (W.sources && W.sources.items) || [];
 const digest = W.digest || null;
 const blogger = W.blogger || null;
 const zh = (W.zh && W.zh.title) || {};
+const zhAbs = (W.zh && W.zh.abstract) || {};
 const tracks = (W.tracks && W.tracks.tracks) || [];
 const trackMap = {};
 tracks.forEach(function(t){ trackMap[t.id] = t; });
@@ -347,6 +354,7 @@ const empty = (t) => '<div class="empty">' + t + '</div>';
 const clip = (s, n) => { s = String(s || ''); return s.length > n ? esc(s.slice(0, n)) + '…' : esc(s); };
 const fmtStars = (n) => { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n); };
 const zt = (link, fallback) => zh[link] || fallback;
+const za = (link) => zhAbs[link] || '';
 const item = (summary, side, body) =>
   '<details class="item"><summary><span>' + summary + '</span><small>' + esc(side || '') + '</small></summary><div class="body">' + body + '</div></details>';
 
@@ -436,7 +444,9 @@ const paperRows = (list) => list.map(function(p){
     '<p class="small">' + esc(p.title) + '</p>' +
     (p.hnUrl ? '<p><a href="' + esc(p.hnUrl) + '" target="_blank" class="small">💬 HN 讨论（' + (p.points || 0) + ' 分 / ' + (p.comments || 0) + ' 评论）</a></p>' : '') +
     (p.projectUrl ? '<p><a href="' + esc(p.projectUrl) + '" target="_blank" class="small">🔗 项目页（可能有 demo / 代码）</a></p>' : '') +
-    (p.summary ? '<p>' + clip(p.summary, 500) + '</p>' : '') +
+    (za(p.link)
+      ? '<p class="abs-zh">📄 ' + clip(za(p.link), 600) + '</p>' + (p.summary ? '<details class="en-abs"><summary>英文原文</summary><p>' + clip(p.summary, 500) + '</p></details>' : '')
+      : (p.summary ? '<p>' + clip(p.summary, 500) + '</p><p class="small muted">中文摘要机翻中，次日自动补齐</p>' : '')) +
     '<p><a href="' + esc(p.link) + '" target="_blank">打开论文原文 →</a></p>' +
     markBar(id, zt(p.link, p.title), p.link)
   );
@@ -475,10 +485,11 @@ function skillCard(s){
   const cand = skillCandidates.find(function(c){ return c.name === s.name; });
   const stars = s.stars != null ? s.stars : (cand ? cand.stars : null);
   const catTag = s.categoryName ? '<span class="skill-cat-tag">' + esc(s.categoryName) + '</span>' : '';
+  const indTag = (s.industryName && s.industry && s.industry !== 'general') ? '<span class="ind-tag">' + esc(s.industryName) + '</span>' : '';
   const side = stars != null ? ('★ ' + fmtStars(stars)) : (s.source === 'awesome' ? 'awesome 列表' : (s.source === 'collection' ? '合集目录' : (cand ? '' : '官方目录')));
   const desc = s.desc || (cand ? cand.desc : '');
   return item(
-    esc(s.name) + catTag + poolBadge(id),
+    esc(s.name) + catTag + indTag + poolBadge(id),
     side,
     (desc ? '<p class="small">' + esc(desc) + '</p>' : '') +
     (s.repo && s.repo !== s.name ? '<p class="small muted">合集：' + esc(s.repo) + '</p>' : '') +
@@ -497,13 +508,28 @@ function skillChips(){
   });
   return '<div class="chip-bar">' + chips.join('') + '</div>';
 }
+window.__skillIndustry = window.__skillIndustry || 'all';
+const SKILL_IND_NAMES = { ecommerce: '电商零售', finance: '金融财务', medical: '医疗健康', education: '教育培训', legal: '法律合规', game: '游戏娱乐', media: '媒体影音', hr: '人力资源', general: '通用' };
+function industryChips(){
+  const counts = {};
+  skillsAll.forEach(function(s){ const k = s.industry || 'general'; counts[k] = (counts[k] || 0) + 1; });
+  const chips = ['<span class="chip' + (window.__skillIndustry === 'all' ? ' on' : '') + '" data-sind="all">全部行业</span>'];
+  Object.keys(SKILL_IND_NAMES).forEach(function(k){
+    if (k === 'general' || !counts[k]) return;
+    chips.push('<span class="chip' + (window.__skillIndustry === k ? ' on' : '') + '" data-sind="' + k + '">' + SKILL_IND_NAMES[k] + '<span class="cn">' + counts[k] + '</span></span>');
+  });
+  if (chips.length <= 1) return ''; // 没有细分行业命中时不显示行业行
+  return '<div class="chip-bar"><span class="chip-label">行业</span>' + chips.join('') + '</div>';
+}
 function renderSkills(){
   const sel = window.__skillCat || 'all';
-  const filt = function(s){ return sel === 'all' || s.category === sel; };
+  const selI = window.__skillIndustry || 'all';
+  const indOk = function(s){ return selI === 'all' || (s.industry || 'general') === selI; };
+  const filt = function(s){ return (sel === 'all' || s.category === sel) && indOk(s); };
   const sB = bucket(archive.skills || []);
   const winRows = function(list){ return sortByMark(list, skillId).filter(filt); };
   const allGrouped = SKILL_CAT_ORDER.filter(function(c){ return sel === 'all' || sel === c; }).map(function(c){
-    const list = skillsAll.filter(function(s){ return s.category === c; });
+    const list = skillsAll.filter(function(s){ return s.category === c && indOk(s); });
     if (!list.length) return '';
     const shown = list.slice(0, 50);
     return '<div class="win-title">' + SKILL_CAT_NAMES[c] + '<small>' + list.length + ' 个' + (list.length > 50 ? ' · 显示前 50' : '') + '</small></div>' + shown.map(skillCard).join('');
@@ -520,6 +546,7 @@ function renderSkills(){
   }).join('');
   $('#skillsIntelList').innerHTML =
     skillChips() +
+    industryChips() +
     windowBlock('今日快讯', '近 1–2 天新发现', winRows(sB.today), skillCard, 8) +
     windowBlock('本周精选', '1–7 天', winRows(sB.week), skillCard, 15) +
     windowBlock('本月沉淀', '7–30 天', winRows(sB.month), skillCard, 30) +
@@ -785,6 +812,8 @@ document.addEventListener('click', function(e){
   if (ptab){ window.__curPool = ptab.getAttribute('data-ptab'); if (window.__renderPools) window.__renderPools(); return; }
   const scat = e.target.closest ? e.target.closest('[data-scat]') : null;
   if (scat){ window.__skillCat = scat.getAttribute('data-scat'); if (window.__renderSkills) window.__renderSkills(); return; }
+  const sind = e.target.closest ? e.target.closest('[data-sind]') : null;
+  if (sind){ window.__skillIndustry = sind.getAttribute('data-sind'); if (window.__renderSkills) window.__renderSkills(); return; }
   const del = e.target.closest ? e.target.closest('[data-del]') : null;
   if (del){ Marks.remove(del.getAttribute('data-del')); if (window.__renderPools) window.__renderPools(); return; }
   if (e.target.id === 'mkExport'){

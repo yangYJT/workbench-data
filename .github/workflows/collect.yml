@@ -39,6 +39,11 @@ jobs:
           BAIDU_FANYI_APPID: ${{ secrets.BAIDU_FANYI_APPID }}
           BAIDU_FANYI_KEY: ${{ secrets.BAIDU_FANYI_KEY }}
 
+      - name: Translate paper abstracts (MyMemory, cached, no key needed)
+        run: node scripts/translate_abstracts.mjs
+        env:
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
+
       - name: Commit & push
         run: |
           git config user.name "github-actions[bot]"

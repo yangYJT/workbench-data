@@ -233,7 +233,7 @@ const skillsReal = await safe('anthropics/skills', async () => {
 
 // ============ 8. Skill 候选发现（垃圾过滤，只进候选池） ============
 const seenSkill = new Set();
-const skillCandidates = await safe('Skill 候选发现', async () => {
+let skillCandidates = await safe('Skill 候选发现', async () => {
   const qs = ['topic:claude-skills', 'topic:agent-skills', 'topic:mcp-server', 'topic:claude-code-skills', 'awesome claude skills'];
   const all = [];
   for (const q of qs) {
@@ -263,6 +263,23 @@ function inferSkillCategory(name, desc, repo, heading) {
   if (/test|debug|refactor|typescript|\bpython\b|\bjava\b|\brust\b|dotnet|\.net|coding|代码|编程/.test(s)) return 'dev';
   if (/deploy|\bops\b|automate|workflow|cron|运维|自动化/.test(s)) return 'automation';
   if (/market|seo|sale|money|business|变现|营销|商业/.test(s)) return 'business';
+  return 'general';
+}
+// 行业维度（与功能分类正交）：按应用领域打标，未命中为 general（前端不显示通用行业标签）
+const SKILL_INDUSTRIES = {
+  ecommerce: '电商零售', finance: '金融财务', medical: '医疗健康', education: '教育培训',
+  legal: '法律合规', game: '游戏娱乐', media: '媒体影音', hr: '人力资源', general: '通用',
+};
+function inferSkillIndustry(name, desc, repo, heading) {
+  const s = `${name} ${desc} ${repo} ${heading || ''}`.toLowerCase();
+  if (/e-?commerce|shopify|amazon|etsy|storefront|\bcart\b|电商|订单|商品/.test(s)) return 'ecommerce';
+  if (/financ|banking|trading|\bstock\b|crypto|blockchain|payment|invoice|accounting|bookkeep|\btax\b|金融|财务|支付|发票/.test(s)) return 'finance';
+  if (/medical|health ?care|clinic|patient|hipaa|pharma|dental|医疗|健康|病历/.test(s)) return 'medical';
+  if (/education|\bedu\b|school|student|teacher|course|tutor|quiz|\bexam\b|课程|教学|教育/.test(s)) return 'education';
+  if (/legal|\blaw\b|contract|attorney|compliance|gdpr|法律|合同|合规/.test(s)) return 'legal';
+  if (/\bgame\b|gaming|unity|unreal|godot|游戏/.test(s)) return 'game';
+  if (/video|audio|music|podcast|\bfilm\b|movie|streaming|视频|音频|音乐|播客/.test(s)) return 'media';
+  if (/recruit|hiring|\bresume\b|interview|onboarding|payroll|\bhr\b|招聘|简历|面试/.test(s)) return 'hr';
   return 'general';
 }
 // 有 skills/ 子目录的合集仓库：枚举每个子目录 = 一个独立技能
@@ -318,7 +335,7 @@ const skillsRawAll = [
   ...skillCandidates.map((c) => ({ name: c.name, url: c.url, repo: c.name, source: 'candidate', stars: c.stars, desc: c.desc })),
 ];
 const seenSkillAll = new Set();
-const skillsAll = skillsRawAll.filter((s) => {
+let skillsAll = skillsRawAll.filter((s) => {
   if (!s.name) return false;
   const k = s.name.toLowerCase();
   if (seenSkillAll.has(k)) return false;
@@ -326,10 +343,28 @@ const skillsAll = skillsRawAll.filter((s) => {
   return true;
 }).slice(0, 220).map((s) => {
   const cat = inferSkillCategory(s.name, s.desc || '', s.repo || '', s.heading || '');
-  return { name: s.name, url: s.url, repo: s.repo || '', category: cat, categoryName: SKILL_CATS[cat], source: s.source || '', stars: s.stars, desc: (s.desc || '').slice(0, 120) };
+  const ind = inferSkillIndustry(s.name, s.desc || '', s.repo || '', s.heading || '');
+  return { name: s.name, url: s.url, repo: s.repo || '', category: cat, categoryName: SKILL_CATS[cat], industry: ind, industryName: SKILL_INDUSTRIES[ind], source: s.source || '', stars: s.stars, desc: (s.desc || '').slice(0, 120) };
 });
+// GitHub 网络抖动兜底：合集全取不到时继承上一份 digest 的技能数据（真实历史抓取，非编造），避免看板被清空
+if (!skillsAll.length) {
+  try {
+    const prevW = {};
+    new Function('window', fs.readFileSync(LATEST_JS, 'utf8'))(prevW);
+    const pd = (prevW.WORKBENCH && prevW.WORKBENCH.digest) || {};
+    skillsAll = (pd.skillsAll || []).map((s) => {
+      if (s.industry) return s;
+      const ind = inferSkillIndustry(s.name, s.desc || '', s.repo || '', '');
+      return { ...s, industry: ind, industryName: SKILL_INDUSTRIES[ind] };
+    });
+    skillCandidates = pd.skillCandidates || [];
+    if (skillsAll.length) console.log(`GitHub 合集本次未取到，沿用上一期技能数据 ${skillsAll.length} 个`);
+  } catch {}
+}
 const skillCountsByCat = {};
 for (const s of skillsAll) skillCountsByCat[s.category] = (skillCountsByCat[s.category] || 0) + 1;
+const skillCountsByIndustry = {};
+for (const s of skillsAll) skillCountsByIndustry[s.industry] = (skillCountsByIndustry[s.industry] || 0) + 1;
 
 // ============ 9. 30 天归档合并 ============
 function loadArchive() {
@@ -352,6 +387,8 @@ function mergeKeep(arr, incoming, keyFn) {
       if (it.stars != null) old.stars = it.stars;
       if (it.starDelta != null) old.starDelta = it.starDelta;
       if (it.category) { old.category = it.category; old.categoryName = it.categoryName; if (it.repo) old.repo = it.repo; }
+      if (it.industry) { old.industry = it.industry; old.industryName = it.industryName; }
+      if (it.summaryZh && !old.summaryZh) old.summaryZh = it.summaryZh;
     } else {
       map.set(k, { ...it, firstSeen: today, lastSeen: today });
     }
@@ -364,7 +401,11 @@ const mergedPapers = mergeKeep(prev.papers, papers.map((p) => ({
   title: p.title, link: p.link, published: p.published,
   summary: p.summary.slice(0, 400), cats: p.cats, projectUrl: p.projectUrl, primaryCat: p.primaryCat,
 })), (p) => p.link);
-const mergedSkills = mergeKeep(prev.skills, skillsAll.map((s) => ({ name: s.name, url: s.url, category: s.category, categoryName: s.categoryName, repo: s.repo })), (s) => s.name);
+const mergedSkills = mergeKeep(prev.skills, skillsAll.map((s) => ({ name: s.name, url: s.url, category: s.category, categoryName: s.categoryName, industry: s.industry, industryName: s.industryName, repo: s.repo })), (s) => s.name);
+// 归档老条目补齐行业字段
+for (const s of mergedSkills) {
+  if (!s.industry) { const ind = inferSkillIndustry(s.name, s.desc || '', s.repo || '', ''); s.industry = ind; s.industryName = SKILL_INDUSTRIES[ind]; }
+}
 const mergedFunding = mergeKeep(prev.funding, funding.map((f) => ({
   title: f.title, link: f.link, date: f.date, desc: f.desc || '', source: f.source,
 })), (f) => f.link);
@@ -461,6 +502,7 @@ const payload = {
   skillCandidates,
   skillsAll,
   skillCountsByCat,
+  skillCountsByIndustry,
   errors,
 };
 fs.writeFileSync(LATEST_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digest = ${JSON.stringify(payload)};\n`, 'utf8');
@@ -474,5 +516,6 @@ const digestKB = (fs.statSync(LATEST_JS).size / 1024).toFixed(1);
 console.log(`已生成：${outFile}`);
 console.log(`论文最新 ${papers.length}（分类 ${JSON.stringify(papersByCat)}）· 热议 年${papersHotYear.length}/3月${papersHot3Month.length}/月${papersHotMonth.length} · 风投 ${funding.length} · PH ${phItems.length} · ShowHN ${showItems.length} · HN ${hnItems.length} · HF ${hfItems.length} · GitHub ${mainList.length}+${extraAI.length}`);
 console.log(`Skill：官方 ${skillsReal.length} · 候选 ${skillCandidates.length} · 合集挖掘+分类共 ${skillsAll.length}（${JSON.stringify(skillCountsByCat)}）`);
+console.log(`Skill 行业分布：${JSON.stringify(skillCountsByIndustry)}`);
 console.log(`归档：论文 ${mergedPapers.length} / skill ${mergedSkills.length} / 风投 ${mergedFunding.length} · ${archiveKB}KB · digest ${digestKB}KB`);
 if (errors.length) console.log('失败源：' + errors.join('；'));
