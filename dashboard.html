@@ -237,14 +237,22 @@ const CDN_HOSTS = [
   'https://testingcf.jsdelivr.net',
   'https://cdn.jsdelivr.net'
 ];
-const DATA_FILES = [
+// 分批次加载：首屏只等关键批，重数据（归档/博主全量）与摘要延迟加载，任一批失败都不影响展示。
+const BATCH_CRITICAL = [
   ['tools','tools.js'], ['sources','sources.js'],
-  ['translations','translations.js'], ['digest','digest.js'], ['digestArchive','digest_archive.js'],
-  ['blogger','blogger.js'], ['bloggerFull','blogger_full.js'], ['tracks','tracks.js']
+  ['translations','translations.js'], ['digest','digest.js'],
+  ['blogger','blogger.js'], ['tracks','tracks.js']
+];
+const BATCH_HEAVY = [
+  ['digestArchive','digest_archive.js'], ['bloggerFull','blogger_full.js']
+];
+const BATCH_ABSTRACT = [
+  ['translationsAbs','translations_abstract.js']
 ];
 const LOCAL_FALLBACK = {
   tools:'工具栏/tools.js', sources:'信息栏/sources.js',
-  translations:'信息栏/translations.js', digest:'信息栏/digest_latest.js', digestArchive:'信息栏/digest_archive.js',
+  translations:'信息栏/translations.js', translationsAbs:'信息栏/translations_abstract.js',
+  digest:'信息栏/digest_latest.js', digestArchive:'信息栏/digest_archive.js',
   blogger:'数据/blogger_stats.js', bloggerFull:'数据/blogger_full.js', tracks:'赛道库/tracks.js'
 };
 // jsDelivr 浏览器缓存默认 7 天，加按小时变化的参数，保证每小时能取到最新
@@ -332,9 +340,27 @@ function loadData(name, file){
   }
   return tryTag(0);
 }
-Promise.all(DATA_FILES.map(function(f){ return loadData(f[0], f[1]); })).then(function(){
+function loadBatch(files){
+  // 单文件失败被吞掉，不拖垮整批；每批结束后按需重渲染，缺数据的区域自动隐藏/降级。
+  return Promise.all(files.map(function(f){
+    return loadData(f[0], f[1]).catch(function(){});
+  }));
+}
+window.__absState = 'loading'; // 'loading' | 'done'：论文区据此显示「摘要加载中」
+// 批 1：关键数据 → 首屏立刻渲染（不再等 131KB 归档和摘要）
+loadBatch(BATCH_CRITICAL).then(function(){
   if(window.__render) window.__render();
-}).catch(function(){ if(window.__render) window.__render(); });
+  // 批 2：归档 / 博主全量 → 首屏后补（趋势图、归档计数）
+  return loadBatch(BATCH_HEAVY).then(function(){
+    if(window.__render) window.__render();
+  });
+}).then(function(){
+  // 批 3：摘要最后加载，失败也没关系（保留英文 + 「次日补齐」提示）
+  return loadBatch(BATCH_ABSTRACT).then(function(){
+    window.__absState = 'done';
+    if(window.__render) window.__render();
+  });
+}).catch(function(){ window.__absState = 'done'; });
 </script>
 <script>
 window.__render = function(){
@@ -465,7 +491,7 @@ const paperRows = (list) => list.map(function(p){
     (p.projectUrl ? '<p><a href="' + esc(p.projectUrl) + '" target="_blank" class="small">🔗 项目页（可能有 demo / 代码）</a></p>' : '') +
     (za(p.link)
       ? '<p class="abs-zh">📄 ' + clip(za(p.link), 600) + '</p>' + (p.summary ? '<details class="en-abs"><summary>英文原文</summary><p>' + clip(p.summary, 500) + '</p></details>' : '')
-      : (p.summary ? '<p>' + clip(p.summary, 500) + '</p><p class="small muted">中文摘要机翻中，次日自动补齐</p>' : '')) +
+      : (p.summary ? '<p>' + clip(p.summary, 500) + '</p><p class="small muted">' + (window.__absState === 'loading' ? '中文摘要加载中…' : '中文摘要机翻中，次日自动补齐') + '</p>' : '')) +
     '<p><a href="' + esc(p.link) + '" target="_blank">打开论文原文 →</a></p>' +
     markBar(id, zt(p.link, p.title), p.link)
   );

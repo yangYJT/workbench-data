@@ -1,6 +1,7 @@
-// 论文摘要 + 标题 → 中文机翻（MyMemory，免费无需 key），结果写入 translations.js。
+// 论文摘要 + 标题 → 中文机翻（MyMemory，免费无需 key）。
+// 输出拆成两份：translations.js（只标题，小，首屏必需）+ translations_abstract.js（只摘要，大，前端延迟加载）。
 // 先翻标题（短、性价比高），再翻摘要；共享同一个每日额度池，额度用尽即停。
-// 同时附带 translations.js 裁剪：只保留当前 digest + 归档里实际引用的 key，防无限膨胀。
+// 同时附带裁剪：两份都只保留当前 digest + 归档里实际引用的 key，防无限膨胀。
 // 用法：node translate_abstracts.mjs   （在 collect_all.mjs 之后运行）
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,9 +63,11 @@ if (ARCHIVE_FILE) {
 }
 
 const transPath = path.join(DATA_DIR, 'translations.js');
-const zh = fs.existsSync(transPath) ? (loadJs('translations.js').zh || {}) : {};
-let titleMap = zh.title || {};
-let absMap = zh.abstract || {};
+const absPath = path.join(DATA_DIR, 'translations_abstract.js');
+const zhTitle = fs.existsSync(transPath) ? (loadJs('translations.js').zh || {}) : {};
+let titleMap = zhTitle.title || {};
+// 摘要优先读独立文件 translations_abstract.js；旧版仍合并在 translations.js 里时回退读它，避免迁移丢数据
+let absMap = fs.existsSync(absPath) ? ((loadJs('translations_abstract.js').zh || {}).abstract || {}) : (zhTitle.abstract || {});
 
 // ---- 裁剪：只保留当前 digest + 归档引用的 key ----
 const titleTrimmed = {};
@@ -112,6 +115,10 @@ if (!stopped) {
 }
 
 const sortObj = (o) => Object.keys(o).sort().map((k) => `    ${JSON.stringify(k)}: ${JSON.stringify(o[k])}`).join(',\n');
-const out = `// 中文翻译：title + abstract 均由 translate_abstracts.mjs 自动维护（MyMemory，带缓存与裁剪）。\n// 原文始终保留，前端中英对照展示；机翻仅供参考。\nwindow.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.zh = {\n  title: {\n${sortObj(titleMap)}\n  },\n  abstract: {\n${sortObj(absMap)}\n  }\n};\n`;
-fs.writeFileSync(transPath, out, 'utf8');
-console.log(`本轮新译 标题 ${doneT} · 摘要 ${doneA} · 消耗 ${used} 字符 · 缓存累计 title ${Object.keys(titleMap).length} · abstract ${Object.keys(absMap).length}${stopped ? ' · 停止：' + stopped : ''}`);
+// 拆分：translations.js 只放标题（小，首屏必需），translations_abstract.js 放摘要（大，前端延迟加载，失败不影响首屏）。
+// 两份都用「合并式」赋值（W.zh = W.zh || {}），加载顺序无关、互不覆盖。
+const titleOut = `// 中文标题翻译：由 translate_abstracts.mjs 自动维护（MyMemory，带缓存与裁剪）。\n// 摘要在 translations_abstract.js（前端延迟加载）。原文始终保留，中英对照展示；机翻仅供参考。\nwindow.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.zh = window.WORKBENCH.zh || {};\nwindow.WORKBENCH.zh.title = {\n${sortObj(titleMap)}\n};\n`;
+fs.writeFileSync(transPath, titleOut, 'utf8');
+const absOut = `// 中文摘要翻译：由 translate_abstracts.mjs 自动维护（MyMemory，带缓存与裁剪）。\n// 前端分批次加载时最后加载，失败不影响首屏。原文始终保留，展开可见；机翻仅供参考。\nwindow.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.zh = window.WORKBENCH.zh || {};\nwindow.WORKBENCH.zh.abstract = {\n${sortObj(absMap)}\n};\n`;
+fs.writeFileSync(absPath, absOut, 'utf8');
+console.log(`本轮新译 标题 ${doneT} · 摘要 ${doneA} · 消耗 ${used} 字符 · 缓存累计 title ${Object.keys(titleMap).length} · abstract ${Object.keys(absMap).length}（已拆分 translations.js + translations_abstract.js）${stopped ? ' · 停止：' + stopped : ''}`);
