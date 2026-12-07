@@ -90,7 +90,7 @@ window.WORKBENCH.zh.title = {
     "https://arxiv.org/abs/2611.21885": "语言模型可以重写自身的权重",
     "https://arxiv.org/abs/2611.27425": "TrojanMaxxing：使用权重空间编程一击拿下 VLM 后门",
     "https://arxiv.org/abs/2611.30835": "KL 散度永远不会是负数，但在 PyTorch 中除外",
-    "https://arxiv.org/abs/2611.31286": "噪声的工业化：为什么自动化证明求解仍然是老生常谈的死胡同",
     "https://arxiv.org/abs/2611.33896": "循环模型是快速的多令牌预测器",
-    "https://arxiv.org/abs/2611.34924": "来自零锥的引力代数量子化"
+    "https://arxiv.org/abs/2611.34924": "来自零锥的引力代数量子化",
+    "https://arxiv.org/abs/2612.00568": "使用旋转傅里叶代理实现无处不在的量化"
 };
