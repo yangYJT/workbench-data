@@ -94,6 +94,27 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .badge.p0{background:rgba(248,113,113,.12);color:var(--red)}.badge.p1{background:rgba(251,191,36,.12);color:var(--yellow)}
 .badge.p2{background:rgba(96,165,250,.12);color:var(--blue)}.badge.p3{background:rgba(139,148,158,.12);color:var(--muted)}
 
+/* === 赛道水位卡 / 总览表 === */
+.bm{border:1px solid var(--border);border-radius:6px;background:var(--panel2);padding:10px 12px;margin:10px 0}
+.bm-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.bm-title{font-size:12px;font-weight:700;color:var(--lime)}
+.bm-conf{font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid var(--border)}
+.bm-conf.low{color:var(--muted);background:rgba(139,148,158,.12)}
+.bm-conf.mid{color:var(--blue);background:rgba(96,165,250,.12)}
+.bm-conf.high{color:var(--green);background:rgba(74,222,128,.12)}
+.bm-src{font-size:10px;color:var(--muted)}
+.bm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 14px}
+.bm-cell{font-size:12px;line-height:1.6;color:#c0c8d0}
+.bm-cell b{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.bm-moat{margin-top:8px;font-size:11.5px;color:#c0c8d0}
+.bm-moat b{color:var(--yellow)}
+.bm-table-wrap{overflow-x:auto;margin:4px 0}
+.bm-table{border-collapse:collapse;width:100%;font-size:12px;min-width:760px}
+.bm-table th,.bm-table td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;color:#c0c8d0}
+.bm-table th{background:var(--panel2);color:var(--lime);font-weight:600;white-space:nowrap}
+.bm-table td:first-child{white-space:nowrap;font-weight:600;color:#e0e6ec}
+.bm-note{font-size:11px;color:var(--muted);margin:6px 0 0}
+
 /* === 标记池 / 三层时间窗样式 === */
 .mark-bar{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;align-items:center}
 .mark-bar .mk-label{font-size:10px;color:#6b7280}
@@ -211,6 +232,7 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
   <section class="tab" id="tab-tracks">
     <div class="tracks-intro"><b>赛道专属层</b> · 叠在通用工具箱上：每条赛道只放它独有的信息源 / 模板 / 决策框架 / 专属技能，工具引用通用工具箱不重复维护；博主自动归类，与博主库双向打通。数据在 <code>赛道库/tracks.js</code>。</div>
     <div class="stats" id="trackStats"></div>
+    <details class="block" open><summary>📊 赛道水位总览 <small>别人做到什么程度了 · 数字均标注来源可信度</small></summary><div class="body"><div id="tracksOverview"></div></div></details>
     <div id="tracksList"></div>
   </section>
 
@@ -799,6 +821,47 @@ $('#trackStats').innerHTML = [
   stat(allRecords.length, '关联记录', 'purple'),
   stat((blogger && blogger.updated) || (W.bloggerFull && W.bloggerFull.updated) || '-', '数据日期', 'yellow')
 ].join('');
+// 赛道水位卡：缺 benchmark 字段时返回空串，旧数据向后兼容不报错
+function bmConfLabel(c){ return c === 'high' ? '高可信' : c === 'mid' ? '中可信' : '低可信'; }
+function bmCard(t){
+  const b = t.benchmark;
+  if (!b) return '';
+  const cell = function(label, val){ return '<div class="bm-cell"><b>' + label + '</b>' + esc(val || '—') + '</div>'; };
+  return '<div class="bm"><div class="bm-head">' +
+    '<span class="bm-title">📊 赛道水位</span>' +
+    '<span class="bm-conf ' + esc(b.confidence || 'low') + '">' + bmConfLabel(b.confidence) + '</span>' +
+    '<span class="bm-src">来源：' + esc(b.source || '-') + ' · 更新 ' + esc(b.updated || '-') + '</span>' +
+    '</div><div class="bm-grid">' +
+    cell('头部做到什么程度', b.head && b.head.topRevenue) +
+    cell('头部规模', b.head && b.head.topScale) +
+    cell('新入场首单时间', b.entry && b.entry.firstOrderTime) +
+    cell('新入场首单收入', b.entry && b.entry.firstRevenue) +
+    cell('冷启动方式', b.entry && b.entry.coldStart) +
+    cell('供给密度', b.market && b.market.saturation) +
+    cell('窗口阶段', b.market && b.market.windowStage) +
+    cell('单品/单号天花板', b.market && b.market.ceiling) +
+    cell('可复用资产', b.asset && (b.asset.reusable + (b.asset.examples ? ' · ' + b.asset.examples : ''))) +
+    '</div>' +
+    (b.moat ? '<div class="bm-moat"><b>关键门槛：</b>' + esc(b.moat) + '</div>' : '') +
+    '</div>';
+}
+const ovRows = tracks.filter(function(t){ return t.benchmark; });
+$('#tracksOverview').innerHTML = ovRows.length ?
+  '<div class="bm-table-wrap"><table class="bm-table"><tr>' +
+  '<th>赛道</th><th>状态</th><th>头部收入</th><th>首单时间</th><th>供给密度</th><th>窗口阶段</th><th>可复用</th><th>可信度</th>' +
+  '</tr>' + ovRows.map(function(t){
+    const b = t.benchmark;
+    return '<tr><td>' + esc(t.icon || '') + ' ' + esc(t.name) + '</td>' +
+      '<td>' + esc(t.status || '-') + '</td>' +
+      '<td>' + esc((b.head && b.head.topRevenue) || '—') + '</td>' +
+      '<td>' + esc((b.entry && b.entry.firstOrderTime) || '—') + '</td>' +
+      '<td>' + esc((b.market && b.market.saturation) || '—') + '</td>' +
+      '<td>' + esc((b.market && b.market.windowStage) || '—') + '</td>' +
+      '<td>' + esc((b.asset && b.asset.reusable) || '—') + '</td>' +
+      '<td><span class="bm-conf ' + esc(b.confidence || 'low') + '">' + bmConfLabel(b.confidence) + '</span></td></tr>';
+  }).join('') + '</table></div>' +
+  '<div class="bm-note">口径：数字分「框架基准 / 看板实测 / 定性判断」三级并标可信度；「待调研」= 暂无实测、不填估算数。仅用于扩展观察面、减信息差，不构成下注建议。</div>'
+  : empty('还没有赛道水位数据，在 tracks.js 给赛道加 benchmark 字段。');
 $('#tracksList').innerHTML = tracks.length ? tracks.map(function(t){
   const tBloggers = (bloggerByTrack[t.id] || []).slice().sort(function(a,b){
     const rank = {P0:0,P1:1,P2:2,P3:3};
@@ -831,6 +894,7 @@ $('#tracksList').innerHTML = tracks.length ? tracks.map(function(t){
     '</summary><div class="tc-body">' +
     '<div class="tc-desc">' + esc(t.summary || '') + '</div>' +
     (t.nextAction ? '<div class="tc-next"><b>下一步 →</b> ' + esc(t.nextAction) + '</div>' : '') +
+    bmCard(t) +
     (t.infoSources && t.infoSources.length ? '<h4>📡 信息源</h4><div>' + infoChips + '</div>' : '') +
     (t.toolRefs && t.toolRefs.length ? '<h4>🛠 专属工具组合（引用通用工具箱）</h4><div>' + toolChips + '</div>' : '') +
     (t.skills && t.skills.length ? '<h4>⚡ 专属技能</h4><div>' + skillChips + '</div>' : '') +
