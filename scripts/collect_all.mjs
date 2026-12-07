@@ -58,9 +58,14 @@ const today = now.toISOString().slice(0, 10);
 const errors = [];
 async function safe(name, fn, fallback = []) {
   try { return await fn(); } catch (e) {
-    // 错误压缩到 < 120 字符，过滤 curl 命令行（含超时时间戳），仅保留可读原因
-    let msg = String(e.message || e).replace(/curl\.exe.*?(Failed|error:)/gi, '').replace(/^Error:\s*/, '').trim();
-    msg = msg.replace(/\s+/g, ' ').slice(0, 120);
+    // 错误压缩：去掉 Command failed 前缀与 curl 命令行，只留可读原因，< 120 字符
+    let msg = String(e.message || e)
+      .replace(/^Command failed:\s*/i, '')
+      .replace(/curl(\.exe)?\s[^\n]*/gi, '')
+      .replace(/curl:\s*\(\d+\)\s*/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 120);
     errors.push({ name, reason: msg });
     return fallback;
   }
@@ -388,8 +393,8 @@ function loadArchive() {
     const s = fs.readFileSync(ARCHIVE_JS, 'utf8');
     const m = s.match(/window\.WORKBENCH\.digestArchive\s*=\s*(\{[\s\S]*\});\s*$/);
     const obj = m ? JSON.parse(m[1]) : {};
-    return { papers: obj.papers || [], skills: obj.skills || [], funding: obj.funding || [] };
-  } catch { return { papers: [], skills: [], funding: [] }; }
+    return { papers: obj.papers || [], skills: obj.skills || [], funding: obj.funding || [], hotHistory: obj.hotHistory || {} };
+  } catch { return { papers: [], skills: [], funding: [], hotHistory: {} }; }
 }
 function mergeKeep(arr, incoming, keyFn) {
   const map = new Map();
@@ -425,6 +430,49 @@ for (const s of mergedSkills) {
 const mergedFunding = mergeKeep(prev.funding, funding.map((f) => ({
   title: f.title, link: f.link, date: f.date, desc: f.desc || '', source: f.source,
 })), (f) => f.link);
+
+// ============ 9.5 热议 HN 分数历史（供前端算「日增 +N」） ============
+// 结构：{ [arxivId|link]: [{ d: 'YYYY-MM-DD', p: points }, ...] }，只保留最近 14 天
+const HISTORY_DAYS = 14;
+const histCutoff = new Date(Date.now() - HISTORY_DAYS * 86400000).toISOString().slice(0, 10);
+const hotHistory = {};
+for (const [k, arr] of Object.entries(prev.hotHistory || {})) {
+  const keep = (Array.isArray(arr) ? arr : []).filter((x) => x && x.d >= histCutoff);
+  if (keep.length) hotHistory[k] = keep;
+}
+// 当日热议去重：同一 arXiv 论文可能被多个 HN 帖子提到，取最高分
+const hotNow = new Map();
+for (const p of [...papersHotYear, ...papersHot3Month, ...papersHotMonth]) {
+  const k = p.arxivId || p.link;
+  if (!k) continue;
+  const cur = hotNow.get(k);
+  if (!cur || (p.points || 0) > (cur.points || 0)) hotNow.set(k, p);
+}
+for (const [k, p] of hotNow) {
+  const arr = hotHistory[k] || [];
+  const snap = arr.find((x) => x.d === today);
+  const val = p.points || 0;
+  if (snap) snap.p = Math.max(snap.p, val);
+  else arr.push({ d: today, p: val });
+  arr.sort((a, b) => (a.d < b.d ? -1 : 1));
+  hotHistory[k] = arr;
+}
+// 给每条热议加「较上次快照」的日增
+function withHotDelta(list) {
+  return (list || []).map((p) => {
+    const k = p.arxivId || p.link;
+    const arr = hotHistory[k] || [];
+    const prevSnap = arr.filter((x) => x.d < today).pop();
+    return {
+      ...p,
+      pointsPrev: prevSnap ? prevSnap.p : null,
+      pointsDelta: prevSnap ? (p.points || 0) - prevSnap.p : null,
+    };
+  });
+}
+const hotMonthOut = withHotDelta(papersHotMonth);
+const hot3Out = withHotDelta(papersHot3Month);
+const hotYearOut = withHotDelta(papersHotYear);
 
 // ============ 10. 输出周报 Markdown ============
 const L = [];
@@ -504,9 +552,9 @@ const payload = {
   generatedAt: now.toISOString(),
   papers,
   papersByCat,
-  papersHotMonth,
-  papersHot3Month,
-  papersHotYear,
+  papersHotMonth: hotMonthOut,
+  papersHot3Month: hot3Out,
+  papersHotYear: hotYearOut,
   funding,
   ph: phItems,
   showhn: showItems.map((s) => ({ title: s.title, url: s.url || `https://news.ycombinator.com/item?id=${s.id}`, score: s.score, comments: s.descendants || 0 })),
@@ -524,7 +572,7 @@ const payload = {
 fs.writeFileSync(LATEST_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digest = ${JSON.stringify(payload)};\n`, 'utf8');
 
 // ============ 12. 输出 digest_archive.js（30 天） ============
-const archivePayload = { updated: today, papers: mergedPapers, skills: mergedSkills, funding: mergedFunding };
+const archivePayload = { updated: today, papers: mergedPapers, skills: mergedSkills, funding: mergedFunding, hotHistory };
 fs.writeFileSync(ARCHIVE_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digestArchive = ${JSON.stringify(archivePayload)};\n`, 'utf8');
 const archiveKB = (fs.statSync(ARCHIVE_JS).size / 1024).toFixed(1);
 

@@ -147,6 +147,11 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .hot-tabs .tab{padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #2d3440;color:#9aa3ad;cursor:pointer;background:transparent}
 .hot-tabs .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .err-badge{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(239,68,68,.15);color:#f87171;margin-left:8px;cursor:help}
+.hot-delta{font-size:10px;font-weight:600;padding:0 4px;border-radius:3px;margin-left:4px}
+.hot-delta.up{color:#22c55e;background:rgba(34,197,94,.12)}
+.hot-delta.down{color:#ef4444;background:rgba(239,68,68,.12)}
+.hot-delta.flat{color:#6b7280;background:rgba(107,114,128,.12)}
+.hot-sum{font-size:11px;color:#9aa3ad;margin:-4px 0 8px}
 .err-popup{font-size:11px;color:#fca5a5;margin-top:4px}
 </style>
 </head>
@@ -447,7 +452,10 @@ const paperId = (p) => 'p:' + (p.link || p.title);
 const paperRows = (list) => list.map(function(p){
   const id = paperId(p);
   const cats = (p.cats || []).map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join(' ');
-  const hot = (p.points != null) ? '<span class="hot-meta">🔥 ' + p.points + 'pt · ' + (p.comments || 0) + '💬</span>' : '';
+  const delta = (p.pointsDelta != null && p.pointsDelta !== 0)
+    ? '<span class="hot-delta ' + (p.pointsDelta > 0 ? 'up' : 'down') + '" title="较上次快照">' + (p.pointsDelta > 0 ? '+' : '') + p.pointsDelta + '</span>'
+    : (p.pointsDelta === 0 ? '<span class="hot-delta flat" title="较上次快照">±0</span>' : '');
+  const hot = (p.points != null) ? '<span class="hot-meta">🔥 ' + p.points + 'pt' + delta + ' · ' + (p.comments || 0) + '💬</span>' : '';
   return item(
     esc(zt(p.link, p.title)) + poolBadge(id),
     p.published || '',
@@ -516,7 +524,12 @@ function hotBlock(sel){
       const c = { month: '近 1 月', m3: '近 3 月', year: '今年' }[k];
       return '<span class="tab' + (sel === k ? ' on' : '') + '" data-hot="' + k + '">' + c + '</span>';
     }).join('') + '</div>';
-  return '<div class="win-title">🔥 社区热议<small>HN 分数 · ' + hint + ' ' + list.length + ' 篇</small></div>' + tabs +
+  const withDelta = list.filter(function(p){ return p.pointsDelta != null; });
+  const rising = withDelta.filter(function(p){ return p.pointsDelta > 0; });
+  const sum = withDelta.length
+    ? '<div class="hot-sum">📈 较上次快照：' + rising.length + ' 篇上涨' + (rising.length ? '，最快 +' + Math.max.apply(null, rising.map(function(p){ return p.pointsDelta; })) + 'pt' : '') + '（' + withDelta.length + ' 篇有历史可比）</div>'
+    : '';
+  return '<div class="win-title">🔥 社区热议<small>HN 分数 · ' + hint + ' ' + list.length + ' 篇</small></div>' + tabs + sum +
     (list.length ? paperRows(sortByMark(list, paperId)) : '<div class="win-empty">本次未取到</div>');
 }
 $('#papersList').innerHTML =
