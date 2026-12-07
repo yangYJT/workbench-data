@@ -51,3 +51,11 @@ jobs:
           git add data/ digest_latest.js digest_archive.js 周报/ 2>/dev/null || true
           git diff --cached --quiet || git commit -m "data: collect $(date -u +%Y%m%d)"
           git push
+
+      - name: Tag daily release (no GitHub API needed by frontend)
+        run: |
+          DATE_TAG="daily-$(date -u +%Y%m%d)"
+          git tag -f "$DATE_TAG"
+          git push origin ":refs/tags/$DATE_TAG" 2>/dev/null || true
+          git push origin "$DATE_TAG" --force
+          echo "Tagged $DATE_TAG"

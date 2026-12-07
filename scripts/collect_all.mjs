@@ -57,7 +57,20 @@ const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')
 const today = now.toISOString().slice(0, 10);
 const errors = [];
 async function safe(name, fn, fallback = []) {
-  try { return await fn(); } catch (e) { errors.push(`${name}: ${e.message}`); return fallback; }
+  try { return await fn(); } catch (e) {
+    // 错误压缩到 < 120 字符，过滤 curl 命令行（含超时时间戳），仅保留可读原因
+    let msg = String(e.message || e).replace(/curl\.exe.*?(Failed|error:)/gi, '').replace(/^Error:\s*/, '').trim();
+    msg = msg.replace(/\s+/g, ' ').slice(0, 120);
+    errors.push({ name, reason: msg });
+    return fallback;
+  }
+}
+// 多源回退 fetch：主域名失败自动换备用
+async function firstAvailable(urls, parse) {
+  for (const u of urls) {
+    try { const j = await getJSON(u); if (j && (Array.isArray(j) ? j.length : Object.keys(j).length)) return j; } catch {}
+  }
+  throw new Error('所有源均不可用: ' + urls.map(url => url.split('/')[2]).join('/'));
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -218,7 +231,10 @@ const phItems = await safe('Product Hunt', async () => {
 
 // ============ 6. Hugging Face（直连可能超时，优雅降级） ============
 const hfItems = await safe('Hugging Face', async () => {
-  const j = await getJSON('https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8');
+  const j = await firstAvailable([
+    'https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8',
+    'https://hf-mirror.com/api/models?sort=trendingScore&direction=-1&limit=8',
+  ]);
   return j.map((m) => ({ id: m.id, url: `https://huggingface.co/${m.id}`, likes: m.likes || 0, downloads: m.downloads || 0 }));
 });
 
@@ -476,7 +492,7 @@ L.push('| Star | 仓库 | 说明 |', '|---|---|---|');
 for (const r of mainList) L.push(`| ${r.stargazers_count} | [${r.full_name}](${r.html_url}) | ${(r.description || '').replace(/\|/g, '/').slice(0, 110)} |`);
 L.push('');
 L.push('## 本次失败源');
-if (errors.length) for (const e of errors) L.push(`- ${e}`); else L.push('- 无');
+if (errors.length) { for (const e of errors) L.push('- **' + (e.name || e) + '**：' + (e.reason || '')); } else { L.push('- 无'); }
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const outFile = path.join(OUT_DIR, `${stamp}_全源情报.md`);
@@ -518,4 +534,4 @@ console.log(`论文最新 ${papers.length}（分类 ${JSON.stringify(papersByCat
 console.log(`Skill：官方 ${skillsReal.length} · 候选 ${skillCandidates.length} · 合集挖掘+分类共 ${skillsAll.length}（${JSON.stringify(skillCountsByCat)}）`);
 console.log(`Skill 行业分布：${JSON.stringify(skillCountsByIndustry)}`);
 console.log(`归档：论文 ${mergedPapers.length} / skill ${mergedSkills.length} / 风投 ${mergedFunding.length} · ${archiveKB}KB · digest ${digestKB}KB`);
-if (errors.length) console.log('失败源：' + errors.join('；'));
+if (errors.length) console.log('失败源：' + errors.map(e => (e.name || e) + ': ' + (e.reason || '')).join('；'));

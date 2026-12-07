@@ -143,6 +143,11 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .en-abs>summary{cursor:pointer;font-size:11px;color:#6b7280}
 .en-abs p{color:#9aa3ad;font-size:12px;line-height:1.6}
 .chip-label{font-size:11px;color:#6b7280;margin-right:2px}
+.hot-tabs{display:flex;gap:4px;margin:6px 0 10px;flex-wrap:wrap}
+.hot-tabs .tab{padding:3px 10px;font-size:12px;border-radius:999px;border:1px solid #2d3440;color:#9aa3ad;cursor:pointer;background:transparent}
+.hot-tabs .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.err-badge{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(239,68,68,.15);color:#f87171;margin-left:8px;cursor:help}
+.err-popup{font-size:11px;color:#fca5a5;margin-top:4px}
 </style>
 </head>
 <body>
@@ -279,29 +284,21 @@ window.Marks = (function(){
   return { POOLS, ICONS, CLS, load, get, set, update, remove, toggle, all, exportJSON, importJSON };
 })();
 
-// 取 main 最新 commit SHA，把 CDN 锁到该 SHA：jsDelivr 的 @main 别名会被边缘缓存数天，
-// 锁定具体 SHA 则首次请求必为 miss → 直取 GitHub 最新，保证每日 Actions 推送当天可见。
-// sessionStorage 缓存 10 分钟，并用 __ghShaPromise 对并发请求去重。
-function latestGhSha(){
-  try {
-    const t = sessionStorage.getItem('wb_gh_sha_t');
-    if (t && (Date.now() - Number(t)) < 10 * 60 * 1000) { const v = sessionStorage.getItem('wb_gh_sha'); if (v) return Promise.resolve(v); }
-  } catch(e){}
-  if (window.__ghShaPromise) return window.__ghShaPromise;
-  window.__ghShaPromise = fetch('https://api.github.com/repos/yangYJT/workbench-data/git/ref/heads/main', {cache:'no-store'})
-    .then(function(r){ return r.json(); })
-    .then(function(j){
-      const sha = (j && j.object && j.object.sha) || '';
-      if (sha) { try { sessionStorage.setItem('wb_gh_sha', sha); sessionStorage.setItem('wb_gh_sha_t', String(Date.now())); } catch(e){} }
-      return sha || 'main';
-    })
-    .catch(function(){ return 'main'; });
-  return window.__ghShaPromise;
+// 数据加载：完全去掉对 api.github.com 的依赖。
+// Actions 每天推 main 后打 lightweight tag `daily-YYYYMMDD`（UTC 当日），
+// 前端按当天日期拼 CDN URL：先试 daily-TODAY → 404 试 daily-TODAY-1 …… 最多 7 天 → 再不行回退本地。
+// 好处：① 国内/本机 api.github.com 常超时，这里完全避开；
+//       ② jsDelivr 对 tag 的缓存是独立的（和 SHA 一样），每天自动刷新；
+//       ③ Actions 当日失败时自动回退昨天的数据，看板不会空白。
+function utcDateStr(daysAgo){
+  var d = new Date(); d.setUTCDate(d.getUTCDate() - (daysAgo || 0));
+  var m = String(d.getUTCMonth()+1).padStart(2,'0');
+  var day = String(d.getUTCDate()).padStart(2,'0');
+  return d.getUTCFullYear() + m + day;
 }
 function loadData(name, file){
-  // 本地开发（localhost / file://）永远走本地最新数据，线上才走 CDN
-  const useLocal = location.hostname === 'localhost' || location.protocol === 'file:';
-  const localLoad = function(){
+  var useLocal = location.hostname === 'localhost' || location.protocol === 'file:';
+  var localLoad = function(){
     return new Promise(function(res){
       var s = document.createElement('script');
       s.src = LOCAL_FALLBACK[name]; s.onload = function(){ res(); }; s.onerror = function(){ res(); };
@@ -309,17 +306,26 @@ function loadData(name, file){
     });
   };
   if (useLocal) return localLoad();
-  // 先拿最新 commit SHA 锁定 CDN，再多域名回退（主域名在国内部分网络会被 reset，fastly/gcore/testingcf 常可用）
-  return latestGhSha().then(function(sha){
+  function tryTag(backDays){
+    if (backDays > 7) return localLoad();
+    var tag = 'daily-' + utcDateStr(backDays);
     function tryHost(i){
-      if (i >= CDN_HOSTS.length) return localLoad();
-      return fetch(CDN_HOSTS[i] + '/gh/yangYJT/workbench-data@' + sha + '/data/' + file + '?v=' + BUST, {cache:'no-store'})
-        .then(function(r){ if(!r.ok) throw new Error('cdn '+r.status); return r.text(); })
+      if (i >= CDN_HOSTS.length) return tryTag(backDays + 1);
+      var url = CDN_HOSTS[i] + '/gh/yangYJT/workbench-data@' + tag + '/data/' + file + '?v=' + (Date.now()/86400000|0);
+      return fetch(url, {cache:'no-store'})
+        .then(function(r){
+          if (!r.ok) { if (r.status === 404) throw 'tag404'; throw new Error('cdn ' + r.status); }
+          return r.text();
+        })
         .then(function(code){ (0,eval)(code); })
-        .catch(function(){ return tryHost(i + 1); });
+        .catch(function(e){
+          if (e === 'tag404') return tryTag(backDays + 1);
+          return tryHost(i + 1);
+        });
     }
     return tryHost(0);
-  });
+  }
+  return tryTag(0);
 }
 Promise.all(DATA_FILES.map(function(f){ return loadData(f[0], f[1]); })).then(function(){
   if(window.__render) window.__render();
@@ -408,6 +414,11 @@ function windowBlock(title, hint, list, rowsFn, budget){
 }
 
 $('#digestDate').textContent = digest ? digest.date : '未采集';
+var errs = digest ? (digest.errors || []) : [];
+if (errs.length) {
+  var eb = '<span class="err-badge" title="' + esc(errs.map(function(e){ return (e.name||e) + ': ' + (e.reason||''); }).join(' \n')) + '">⚠ ' + errs.length + ' 源未取到</span>';
+  document.querySelector('.header-meta').insertAdjacentHTML('beforeend', eb);
+}
 $('#recordCount').textContent = blogger ? blogger.counts.records : '-';
 const markedCount = Object.keys(Marks.all()).length;
 $('#overviewStats').innerHTML = [
@@ -451,30 +462,69 @@ const paperRows = (list) => list.map(function(p){
     markBar(id, zt(p.link, p.title), p.link)
   );
 }).join('');
-// 趋势速览：最新一批 + 今年热议的分类分布条（Top 8）
+// 趋势速览：近 4 周各分类论文数（用归档 papers 按 published 算真实时间序列）
 function catTrendBars(){
-  const cnt = {};
-  (papers || []).forEach(function(p){ (p.cats || []).forEach(function(c){ cnt[c] = (cnt[c] || 0) + 1; }); });
-  (digest.papersHotYear || []).forEach(function(p){ (p.cats || []).forEach(function(c){ cnt[c] = (cnt[c] || 0) + 1; }); });
-  const rows = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; }).slice(0, 8);
-  if (!rows.length) return '';
-  const max = cnt[rows[0]] || 1;
-  return '<div class="win-title">趋势速览<small>最新速递 + 今年热议的分类分布（Top 8）</small></div>' +
-    '<div class="cat-trend">' + rows.map(function(c){
-      return '<div class="cat-row"><span class="cn">' + esc(c) + '</span><span class="track"><span class="fill" style="width:' + Math.round(cnt[c] / max * 100) + '%"></span></span><span class="ct">' + cnt[c] + '</span></div>';
-    }).join('') + '</div>';
+  // 时间切分：周 0 = 近 7 天、周 1 = 7-14、周 2 = 14-21、周 3 = 21-28
+  const now = Date.now();
+  const WEEKS = 4;
+  const buckets = [];
+  for (let i = 0; i < WEEKS; i++) buckets.push({ start: now - (i + 1) * 7 * 86400000, end: now - i * 7 * 86400000, cnt: {} });
+  const allPapers = [...(archive.papers || []), ...(papers || [])];
+  for (const p of allPapers) {
+    let ts = 0;
+    if (p.published) ts = new Date(p.published).getTime();
+    if (!ts) continue;
+    for (const w of buckets) {
+      if (ts >= w.start && ts < w.end) { (p.cats || []).forEach(function(c){ w.cnt[c] = (w.cnt[c] || 0) + 1; }); break; }
+    }
+  }
+  // 取 Top 6 分类，看 4 周内变化
+  const totals = {};
+  buckets.forEach(function(b){ for (const c in b.cnt) totals[c] = (totals[c] || 0) + b.cnt[c]; });
+  const topCats = Object.keys(totals).sort(function(a,b){ return totals[b] - totals[a]; }).slice(0, 6);
+  if (!topCats.length) return '';
+  const labels = ['近 7 天','7–14 天前','14–21 天前','21–28 天前'];
+  const svgW = 360, svgH = 110, padL = 60, padB = 20;
+  let svg = '<div class="win-title">趋势速览<small>近 4 周各方向论文数 · Top 6</small></div><svg width="' + svgW + '" height="' + svgH + '" style="background:#0d1117;border-radius:6px">';
+  svg += '<text x="0" y="11" font-size="10" fill="#9aa3ad">' + labels.join('  ') + '</text>';
+  const barW = (svgW - padL - 10) / WEEKS;
+  topCats.forEach(function(cat, idx){
+    const top = 18 + idx * 15;
+    svg += '<text x="2" y="' + (top + 10) + '" font-size="10" fill="#d7dde3">' + esc(cat) + '</text>';
+    let lastVal = 0;
+    for (let w = 0; w < WEEKS; w++) {
+      const v = buckets[w].cnt[cat] || 0;
+      const maxV = Math.max(totals[cat] * 0.35, 3); // 缩放
+      const bh = Math.min(12, Math.round(v / maxV * 12));
+      svg += '<rect x="' + (padL + w * barW + 2) + '" y="' + (top + 12 - bh) + '" width="' + (barW - 4) + '" height="' + bh + '" fill="' + (v > lastVal ? '#22c55e' : v < lastVal && v > 0 ? '#ef4444' : '#4b5563') + '" rx="1"/>';
+      if (v > 0) svg += '<text x="' + (padL + w * barW + barW/2) + '" y="' + (top + 11 - bh) + '" font-size="8" fill="#d7dde3" text-anchor="middle">' + v + '</text>';
+      lastVal = v;
+    }
+  });
+  svg += '</svg>';
+  return svg;
 }
 const pList = (archive.papers && archive.papers.length) ? archive.papers : papers.map(function(p){ return Object.assign({}, p, { firstSeen: DAY1, lastSeen: DAY1 }); });
 const pB = bucket(pList);
 const hotY = digest.papersHotYear || [], hot3 = digest.papersHot3Month || [], hotM = digest.papersHotMonth || [];
+window.__hotSel = window.__hotSel || 'month';
+function hotBlock(sel){
+  const cfg = { year: ['🔥 今年最火', '今年以来', hotY], m3: ['📅 近 3 个月热议', '近 90 天', hot3], month: ['📅 近 1 个月热议', '近 30 天', hotM] }[sel];
+  const title = cfg[0], hint = cfg[1], list = cfg[2];
+  const tabs = '<div class="hot-tabs">' +
+    ['month','m3','year'].map(function(k){
+      const c = { month: '近 1 月', m3: '近 3 月', year: '今年' }[k];
+      return '<span class="tab' + (sel === k ? ' on' : '') + '" data-hot="' + k + '">' + c + '</span>';
+    }).join('') + '</div>';
+  return '<div class="win-title">🔥 社区热议<small>HN 分数 · ' + hint + ' ' + list.length + ' 篇</small></div>' + tabs +
+    (list.length ? paperRows(sortByMark(list, paperId)) : '<div class="win-empty">本次未取到</div>');
+}
 $('#papersList').innerHTML =
   catTrendBars() +
   windowBlock('今日快讯', '近 1–2 天新到 · 最多 8 条', sortByMark(pB.today, paperId), paperRows, 8) +
   windowBlock('本周精选', '1–7 天 · 最多 15 条', sortByMark(pB.week, paperId), paperRows, 15) +
   windowBlock('本月沉淀', '7–30 天 · 最多 30 条', sortByMark(pB.month, paperId), paperRows, 30) +
-  '<div class="win-title">🔥 今年最火<small>社区热议（HN 分数）· 今年以来 ' + hotY.length + ' 篇</small></div>' + (hotY.length ? paperRows(sortByMark(hotY, paperId)) : '<div class="win-empty">本次未取到</div>') +
-  '<div class="win-title">📅 近 3 个月热议<small>近 90 天 ' + hot3.length + ' 篇</small></div>' + (hot3.length ? paperRows(sortByMark(hot3, paperId)) : '<div class="win-empty">本次未取到</div>') +
-  '<div class="win-title">📅 近 1 个月热议<small>近 30 天 ' + hotM.length + ' 篇</small></div>' + (hotM.length ? paperRows(sortByMark(hotM, paperId)) : '<div class="win-empty">本次未取到</div>');
+  hotBlock(window.__hotSel);
 
 // ==== Skill 轨：分类筛选 + 三层时间窗 + 全部技能按分类聚合 + 标记 ====
 const SKILL_CAT_NAMES = { dev: '编程开发', research: '研究分析', design: '设计创意', writing: '写作内容', data: '数据处理', automation: '自动化', business: '商业变现', general: '通用其他' };
@@ -544,13 +594,30 @@ function renderSkills(){
       markBar(id, c.name, c.url)
     );
   }).join('');
+  // 合集仓库分离：name 含 "/" 的是合集而非单个技能，单独给个「合集导航」区方便继续挖
+  const isCollection = function(s){ return s.name.includes('/') || (s.repo && s.repo === s.name && !s.url.endsWith('.md')); };
+  const collections = skillsAll.filter(isCollection);
+  const pureSkills = skillsAll.filter(function(s){ return !isCollection(s); });
+  const colRows = function(list){ return list.map(function(s){
+    const stars = s.stars != null ? ('★ ' + fmtStars(s.stars)) : (s.source === 'awesome' ? 'awesome 列表' : '合集目录');
+    return '<div class="item"><div class="title">' + esc(s.name) + (s.categoryName ? '<span class="skill-cat-tag">' + esc(s.categoryName) + '</span>' : '') + poolBadge(skillId(s)) + '</div>' +
+      '<div class="side">' + stars + '</div>' +
+      (s.desc ? '<p class="small">' + esc(s.desc.slice(0, 100)) + '</p>' : '') +
+      '<p class="small muted"><a href="' + esc(s.url) + '" target="_blank">打开仓库 →</a></p>' + markBar(skillId(s), s.name, s.url) + '</div>';
+  }).join(''); };
   $('#skillsIntelList').innerHTML =
     skillChips() +
     industryChips() +
     windowBlock('今日快讯', '近 1–2 天新发现', winRows(sB.today), skillCard, 8) +
     windowBlock('本周精选', '1–7 天', winRows(sB.week), skillCard, 15) +
     windowBlock('本月沉淀', '7–30 天', winRows(sB.month), skillCard, 30) +
-    (skillsAll.length ? '<div class="win-title">全部技能（按分类聚合）<small>合集挖掘 · 去重后 ' + skillsAll.length + ' 个</small></div>' + allGrouped : '') +
+    (collections.length ? '<div class="win-title">📚 合集导航<small>' + collections.length + ' 个 awesome/skills 仓库 · 点进去继续挖</small></div>' + colRows(collections) : '') +
+    (pureSkills.length ? '<div class="win-title">全部技能（按分类聚合）<small>合集挖掘 · 去重后 ' + pureSkills.length + ' 个</small></div>' + SKILL_CAT_ORDER.filter(function(c){ return sel === 'all' || sel === c; }).map(function(c){
+      const list = pureSkills.filter(function(s){ return s.category === c && indOk(s); });
+      if (!list.length) return '';
+      const shown = list.slice(0, sel === 'all' ? 80 : 200);
+      return '<div class="win-title">' + SKILL_CAT_NAMES[c] + '<small>' + list.length + ' 个' + (list.length > 80 ? ' · 显示前 80' : '') + '</small></div>' + shown.map(skillCard).join('');
+    }).join('') : '') +
     (candRows ? '<div class="win-title">GitHub 候选发现<small>需人工确认 · ' + skillCandidates.length + ' 个</small></div>' + candRows : '');
 }
 window.__renderSkills = renderSkills;
@@ -814,6 +881,8 @@ document.addEventListener('click', function(e){
   if (scat){ window.__skillCat = scat.getAttribute('data-scat'); if (window.__renderSkills) window.__renderSkills(); return; }
   const sind = e.target.closest ? e.target.closest('[data-sind]') : null;
   if (sind){ window.__skillIndustry = sind.getAttribute('data-sind'); if (window.__renderSkills) window.__renderSkills(); return; }
+  const hot = e.target.closest ? e.target.closest('[data-hot]') : null;
+  if (hot){ window.__hotSel = hot.getAttribute('data-hot'); if (window.__render) window.__render(); return; }
   const del = e.target.closest ? e.target.closest('[data-del]') : null;
   if (del){ Marks.remove(del.getAttribute('data-del')); if (window.__renderPools) window.__renderPools(); return; }
   if (e.target.id === 'mkExport'){
