@@ -2,20 +2,26 @@ window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
   "updated": "2026-12-08",
   "counts": {
-    "bloggers": 51,
-    "records": 42,
-    "changelog": 50,
+    "bloggers": 52,
+    "records": 43,
+    "changelog": 51,
     "byTrack": {
       "unclassified": 6,
       "digital-goods": 4,
       "knowledge": 7,
       "dev-product": 19,
-      "short-video": 12,
+      "short-video": 13,
       "virtual-human": 2,
       "ai-local-biz": 1
     }
   },
   "recent": [
+    {
+      "timestamp": "2026-12-08 12:10",
+      "target": "数字生命卡兹克《今天，我决定开源「AI Hot」》（抖音图文文章）",
+      "action": "add_blogger_and_record",
+      "description": "新增博主 b_kazike 并完成文章级拆解：抖音分享码 qRIYrsWuRg53c9 无法直接解析，改用头条同源全文 + InfoQ 技术拆解 + GitHub 仓库交叉核实。核心结论：AIHOT 与我们看板同构（月活百万为自述）但全免费不商业化；开源了采集/评分/聚簇/全部Prompt，唯独未开信源——护城河是信源与行业KnowHow；可借鉴事件热度算法与双次LLM评分。"
+    },
     {
       "timestamp": "2026-12-08 10:30",
       "target": "许一百《Ai地推项目流程拆解 陈昌文连麦980的项目》",
@@ -44,12 +50,6 @@ window.WORKBENCH.blogger = {
       "timestamp": "2026-12-02 23:59",
       "target": "面壁者·思维实战 / 20261130_打赢了也算败仗",
       "action": "重新调研面壁者·思维实战（短链解析成功，H5分享页取到全文）",
-      "description": ""
-    },
-    {
-      "timestamp": "2026-12-02 23:59",
-      "target": "rec_jiaowomiren_001 / rec_aimaidong_001 / rec_yexiaoshu_001",
-      "action": "抽样核验：报告内容 vs 原视频内容",
       "description": ""
     }
   ],

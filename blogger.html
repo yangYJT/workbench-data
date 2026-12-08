@@ -5203,6 +5203,172 @@ select:focus,input:focus{border-color:#4ade80}
   "trackedAt": "2026-12-08",
   "trackedBy": "DeepSeek-V4.1-Flash",
   "v2Status": "verified-chapter-level"
+ },
+ {
+  "id": "rec_kazike_001",
+  "bloggerId": "b_kazike",
+  "bloggerName": "数字生命卡兹克",
+  "bloggerType": "AIGC创作",
+  "priority": "P2",
+  "platform": "抖音（图文文章）",
+  "video": {
+   "awemeId": "",
+   "title": "今天，我决定开源「AI Hot」",
+   "url": "",
+   "urlLong": "https://aihot.news/",
+   "publishDate": "2026-09",
+   "durationSec": 0,
+   "shareCode": "qRIYrsWuRg53c9",
+   "contentType": "文章"
+  },
+  "rawShare": "2. i@C.uF 03/11 :0pm 【今天，我决定开源「AI Hot」】长按复制打开抖音，即可阅读文章 ︽︽qRIYrsWuRg53c9※※",
+  "keyPoints": [
+   {
+    "point": "AIHOT 是 AI 热点资讯站，前身是公司内部飞书机器人，作者称月活百万、近 10 万 Skill 用户。",
+    "type": "作者自述",
+    "confidence": "自述",
+    "evidence": "文章原文（头条同源全文，2026-12-08 抓取）"
+   },
+   {
+    "point": "开源了采集流程、精选评分流程、聚簇机制与生产环境全部 Prompt；唯独未开信源。",
+    "type": "作者自述",
+    "confidence": "已核实",
+    "evidence": "文章原文 + InfoQ 独立拆解（2026-09-30）"
+   },
+   {
+    "point": "重写方法：把旧代码库蒸馏成解耦的功能文档 + 交接包，再让 AI 从零重写（Claude Opus 5.5 为主力）。",
+    "type": "方法论",
+    "confidence": "自述",
+    "evidence": "文章原文"
+   },
+   {
+    "point": "技术管线：判重→预筛→两次独立 LLM 评分→信源分级门槛→写作→向量聚簇→热度计算→日报。",
+    "type": "技术事实",
+    "confidence": "已核实",
+    "evidence": "InfoQ 拆解 + 仓库 README"
+   },
+   {
+    "point": "热度按事件算：48h 内每源计一次、24h 减半、同媒体多篇算一次、与 6h 前对比标上升/新。",
+    "type": "技术事实",
+    "confidence": "已核实",
+    "evidence": "InfoQ 拆解"
+   },
+   {
+    "point": "换行业只需改 industry/ 下的信源、分类、Prompt、门槛与开关，但 18 个演示信源是海外 AI 源。",
+    "type": "技术事实",
+    "confidence": "已核实",
+    "evidence": "仓库 README / InfoQ"
+   }
+  ],
+  "monetizationSignal": "无商业化（作者自述），靠开源与产品影响力获客；说明通用 AI 热点站本身不是商品",
+  "contentDirection": "AI 热点资讯聚合 / 独立开发 / 开源",
+  "metrics": {
+   "likes": null,
+   "comments": null,
+   "shares": null,
+   "favorites": null,
+   "collectCount": null
+  },
+  "insights": [
+   {
+    "insight": "我们的看板与 AIHOT 同构，赛道天花板被验证（月活百万，自述），但对方全免费不商业化",
+    "action": "确认通用 AI 热点站只作个人基础设施/引流品，不作变现方向",
+    "status": "已采纳"
+   },
+   {
+    "insight": "开源了代码与全部 Prompt，唯独信源不开——护城河是信源与行业 KnowHow",
+    "action": "信息栏信源清单按资产保护，不对外公开",
+    "status": "已采纳"
+   },
+   {
+    "insight": "热度应按「事件 × 独立来源数」算，而非文章数；24h 减半、6h 环比",
+    "action": "给 archive.hotHistory 增加 sourceCount 维度，热度=来源数×时间衰减（P2）",
+    "status": "待评估"
+   },
+   {
+    "insight": "双次独立 LLM 评分 + 信源分级门槛 + SelectBench 可量化校准，可过滤噪音",
+    "action": "在采集器加一层 LLM 二次评分，用 20 条自标注样本校准 Prompt（P2）",
+    "status": "待评估"
+   },
+   {
+    "insight": "「每个行业一个 AIHOT」= 楔子方法论的现成骨架，但换行业等于从零建信源",
+    "action": "只做信源已有的垂直站（宠物/本地生活），不碰法律/HR",
+    "status": "待评估"
+   },
+   {
+    "insight": "蒸馏法：旧库→解耦功能文档+交接包→AI 从零重写，避免被屎山带偏",
+    "action": "写入方法论文件的「AI 重构 checklist」",
+    "status": "待评估"
+   }
+  ],
+  "trackRelevance": "高",
+  "tags": [
+   "图文文章",
+   "开源",
+   "AI热点站",
+   "同构产品",
+   "看板升级"
+  ],
+  "chapters": [
+   {
+    "time": "一",
+    "title": "为什么开源",
+    "summary": "各行业都有监控热点需求，但作者不懂行业 KnowHow"
+   },
+   {
+    "time": "二",
+    "title": "为什么拖到现在",
+    "summary": "旧架构是屎山，改一处崩一处，没脸开源"
+   },
+   {
+    "time": "三",
+    "title": "重写方法",
+    "summary": "蒸馏旧代码为功能文档+交接包，再用 AI 从零重写"
+   },
+   {
+    "time": "四",
+    "title": "开源范围",
+    "summary": "采集/评分/聚簇/全部Prompt都开，唯独信源不开"
+   },
+   {
+    "time": "五",
+    "title": "期望",
+    "summary": "每个行业都可以有自己的 AIHOT"
+   }
+  ],
+  "dataReliability": {
+   "level": "中",
+   "limitations": [
+    "抖音站内文章无公开 URL，仅有分享码，本文用头条同源全文",
+    "月活百万与 10 万 Skill 用户为作者自述，无第三方数据",
+    "原文发布时间未标注（InfoQ 转载 2026-09-30，分享文本 03/11 口径不明）",
+    "未克隆仓库验证代码与性能数据",
+    "文章为图文无互动数据，metrics 全为 null（未编造）"
+   ]
+  },
+  "coreClaim": "把月活百万的 AI 热点站 AIHOT 开源（除信源外全部开源），让每个行业用自己的信源和精选标准跑一个垂直热点站",
+  "evidence": [
+   "http://m.toutiao.com/group/7690748856463524402/ （同源全文）",
+   "https://xie.infoq.cn/article/749059d0b5322b79fcc8ad36c （InfoQ 技术拆解）",
+   "https://github.com/KKKKhazix/AIHOT （开源仓库，MIT）",
+   "https://aihot.news/ （线上站点）"
+  ],
+  "limitations": [
+   "原文链接仅为抖音分享码，无法直接抓取",
+   "运营数据全为自述",
+   "未做代码级验证"
+  ],
+  "deepDiveReports": [
+   {
+    "title": "今天，我决定开源「AI Hot」·深度拆解",
+    "date": "2026-12-08",
+    "summary": "AIHOT 与我们的看板同构：月活百万（自述）但不商业化；开源了采集/评分/聚簇/全部Prompt，唯独信源不开——证明护城河是信源与行业KnowHow",
+    "file": "E:\\\\AI-workspace\\\\调研报告\\\\数字生命卡兹克\\\\作品\\\\20261208_开源AIHOT_深度拆解\\\\报告.html"
+   }
+  ],
+  "trackedAt": "2026-12-08",
+  "trackedBy": "DeepSeek-V4.1-Flash",
+  "v2Status": "verified-article-fulltext"
  }
 ]</script>
 
@@ -7316,6 +7482,59 @@ select:focus,input:focus{border-color:#4ade80}
     "file": "E:\\\\AI-workspace\\\\调研报告\\\\许一百\\\\作品\\\\20261208_Ai地推项目流程拆解_深度拆解\\\\报告.html"
    }
   ]
+ },
+ {
+  "id": "b_kazike",
+  "name": "数字生命卡兹克",
+  "nickname": "数字生命卡兹克",
+  "platform": "抖音",
+  "platforms": [
+   "抖音",
+   "公众号"
+  ],
+  "followerRange": "未获取",
+  "followers": "未获取",
+  "verifyStatus": "已核实（文章）",
+  "status": "已核实（文章）",
+  "researchDate": "2026-12-08",
+  "addedAt": "2026-12-08",
+  "contentTags": [
+   "AIGC",
+   "开源",
+   "AI热点站",
+   "独立开发",
+   "AI产品"
+  ],
+  "tags": [
+   "AIGC",
+   "开源",
+   "AI热点站",
+   "独立开发",
+   "AI产品"
+  ],
+  "monetizationSignals": [
+   "未商业化（作者自述）",
+   "开源框架引流",
+   "10万级Skill用户"
+  ],
+  "bloggerType": "AIGC创作",
+  "priority": "P2",
+  "trackRelevance": "高",
+  "profileUrls": [
+   "https://aihot.news/",
+   "https://github.com/KKKKhazix/AIHOT"
+  ],
+  "bio": "设计师出身的 AI 内容创作者，AIHOT（AI 热点资讯站）作者，2026 年将 AIHOT 开源。",
+  "notes": "本次调研对象为抖音站内文章（分享码 qRIYrsWuRg53c9），非视频；月活百万/10万Skill用户均为作者自述",
+  "reportFile": "E:\\\\AI-workspace\\\\调研报告\\\\数字生命卡兹克\\\\作品\\\\20261208_开源AIHOT_深度拆解\\\\报告.html",
+  "deepDiveReports": [
+   {
+    "title": "今天，我决定开源「AI Hot」·深度拆解",
+    "date": "2026-12-08",
+    "summary": "AIHOT 与我们的看板同构：月活百万（自述）但不商业化；开源了采集/评分/聚簇/全部Prompt，唯独信源不开——证明护城河是信源与行业KnowHow",
+    "file": "E:\\\\AI-workspace\\\\调研报告\\\\数字生命卡兹克\\\\作品\\\\20261208_开源AIHOT_深度拆解\\\\报告.html"
+   }
+  ]
  }
 ]</script>
 
@@ -8500,6 +8719,25 @@ select:focus,input:focus{border-color:#4ade80}
    "newIds": [
     "b_xuyibai",
     "rec_xuyibai_001"
+   ]
+  }
+ },
+ {
+  "id": "log_v2_2006",
+  "timestamp": "2026-12-08 12:10",
+  "action": "add_blogger_and_record",
+  "target": "rec_kazike_001",
+  "targetDescription": "数字生命卡兹克《今天，我决定开源「AI Hot」》（抖音图文文章）",
+  "description": "新增博主 b_kazike 并完成文章级拆解：抖音分享码 qRIYrsWuRg53c9 无法直接解析，改用头条同源全文 + InfoQ 技术拆解 + GitHub 仓库交叉核实。核心结论：AIHOT 与我们看板同构（月活百万为自述）但全免费不商业化；开源了采集/评分/聚簇/全部Prompt，唯独未开信源——护城河是信源与行业KnowHow；可借鉴事件热度算法与双次LLM评分。",
+  "operator": "DeepSeek-V4.1-Flash",
+  "details": {
+   "shareCode": "qRIYrsWuRg53c9",
+   "contentType": "文章",
+   "method": "抖音站内文章无公开URL → 头条同源全文 + InfoQ拆解",
+   "repo": "https://github.com/KKKKhazix/AIHOT",
+   "newIds": [
+    "b_kazike",
+    "rec_kazike_001"
    ]
   }
  }
