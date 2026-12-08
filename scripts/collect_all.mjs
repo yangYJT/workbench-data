@@ -393,8 +393,8 @@ function loadArchive() {
     const s = fs.readFileSync(ARCHIVE_JS, 'utf8');
     const m = s.match(/window\.WORKBENCH\.digestArchive\s*=\s*(\{[\s\S]*\});\s*$/);
     const obj = m ? JSON.parse(m[1]) : {};
-    return { papers: obj.papers || [], skills: obj.skills || [], funding: obj.funding || [], hotHistory: obj.hotHistory || {} };
-  } catch { return { papers: [], skills: [], funding: [], hotHistory: {} }; }
+    return { papers: obj.papers || [], skills: obj.skills || [], funding: obj.funding || [], hotHistory: obj.hotHistory || {}, eventHistory: obj.eventHistory || {} };
+  } catch { return { papers: [], skills: [], funding: [], hotHistory: {}, eventHistory: {} }; }
 }
 function mergeKeep(arr, incoming, keyFn) {
   const map = new Map();
@@ -473,6 +473,106 @@ function withHotDelta(list) {
 const hotMonthOut = withHotDelta(papersHotMonth);
 const hot3Out = withHotDelta(papersHot3Month);
 const hotYearOut = withHotDelta(papersHotYear);
+
+// ============ 9.6 热点事件：事件 × 独立来源数 + 24h 半衰 + 与 6h 前对比 ============
+// 热度不按文章条数，而按「同一件事被多少个独立来源提到」。单条按 0.5^(小时/24) 衰减。
+// 聚类用标题词重合（英文词 + 中文二元组），同一来源在同一事件里只算一次。
+const SRC_WEIGHT = {
+  'Hacker News': 1.2, 'Show HN': 1.1, 'TechCrunch Startups': 1.0, 'Crunchbase News': 1.0,
+  'Product Hunt': 1.0, 'arXiv': 1.0, 'Hugging Face': 0.8, 'GitHub': 0.8,
+};
+const STOPWORDS = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'you', 'your', 'are', 'was', 'were',
+  'have', 'has', 'had', 'will', 'can', 'not', 'but', 'its', 'how', 'why', 'what', 'when', 'who', 'new', 'now',
+  'out', 'get', 'gets', 'into', 'over', 'after', 'before', 'about', 'more', 'most', 'just', 'than', 'then',
+  'they', 'their', 'them', 'our', 'all', 'any', 'one', 'two', 'use', 'using', 'via', 'app', 'apps']);
+function eventTokens(s) {
+  const raw = String(s || '').toLowerCase().match(/[a-z0-9]{3,}|[\u4e00-\u9fa5]{2,}/g) || [];
+  const out = [];
+  for (const w of raw) {
+    if (/^[a-z0-9]+$/.test(w)) { if (!STOPWORDS.has(w)) out.push(w); }
+    else { for (let i = 0; i < w.length - 1; i++) out.push(w.slice(i, i + 2)); }
+  }
+  return out;
+}
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const eventItems = [];
+function pushEventItem(source, title, url, score, comments, ts) {
+  if (!title) return;
+  eventItems.push({ source, title: String(title).slice(0, 200), url: url || '', score: Number(score) || 0, comments: Number(comments) || 0, ts: ts || '', host: hostOf(url) });
+}
+for (const it of hnItems) pushEventItem('Hacker News', it.title, it.url || `https://news.ycombinator.com/item?id=${it.id}`, it.score, it.descendants, it.time ? new Date(it.time * 1000).toISOString() : '');
+for (const it of showItems) pushEventItem('Show HN', it.title, it.url || `https://news.ycombinator.com/item?id=${it.id}`, it.score, it.descendants, it.time ? new Date(it.time * 1000).toISOString() : '');
+for (const it of phItems) pushEventItem('Product Hunt', it.title, it.link, 0, 0, it.published || '');
+for (const it of funding) pushEventItem(it.source || 'Funding', it.title, it.link, it.points || 0, 0, it.date || '');
+for (const it of hfItems) pushEventItem('Hugging Face', it.id, it.url, it.likes, 0, '');
+for (const r of [...mainList, ...extraAI]) pushEventItem('GitHub', r.full_name, r.html_url, r.stargazers_count, 0, r.created_at || '');
+for (const p of papersHotMonth) pushEventItem('arXiv', p.title, p.link, p.points, p.comments, p.hnDate || p.published || '');
+const evClusters = [];
+for (const it of eventItems) {
+  const toks = eventTokens(it.title);
+  if (!toks.length) continue;
+  let hit = null;
+  for (const c of evClusters) {
+    const shared = toks.filter((t) => c.repSet.has(t)).length;
+    const minLen = Math.min(toks.length, c.rep.length);
+    if (shared >= 2 && shared / Math.max(1, minLen) >= 0.5) { hit = c; break; }
+    if (shared >= 1 && it.host && c.hosts.has(it.host) && minLen <= 4) { hit = c; break; }
+  }
+  if (hit) {
+    const same = hit.items.find((x) => x.source === it.source);
+    if (same) { if (it.score > same.score) Object.assign(same, it); continue; }
+    hit.items.push(it);
+    if (it.host) hit.hosts.add(it.host);
+  } else {
+    evClusters.push({ items: [it], rep: toks, repSet: new Set(toks), hosts: new Set(it.host ? [it.host] : []) });
+  }
+}
+const decayOf = (ts) => {
+  const h = ts ? (Date.now() - new Date(ts).getTime()) / 3600000 : NaN;
+  return isFinite(h) ? Math.pow(0.5, Math.max(0, h) / 24) : 0.5;
+};
+// 互动量因子：同一来源内也要能区分 200 分和 1 分；封顶 5 倍防止 GitHub star 淹没一切
+const engagementOf = (it) => Math.min(5, 1 + Math.log10(1 + Math.max(0, it.score) + 2 * Math.max(0, it.comments)));
+function eventId(keys) {
+  let h = 5381;
+  for (const k of keys) for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) | 0;
+  return 'ev' + Math.abs(h).toString(36);
+}
+const eventOut = evClusters.map((c) => {
+  const freq = new Map();
+  for (const it of c.items) for (const t of new Set(eventTokens(it.title))) freq.set(t, (freq.get(t) || 0) + 1);
+  const keys = [...freq.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 4).map((x) => x[0]);
+  let heat = 0;
+  for (const it of c.items) heat += (SRC_WEIGHT[it.source] || 0.8) * decayOf(it.ts) * engagementOf(it);
+  const sources = c.items
+    .map((it) => ({ n: it.source, u: it.url, s: it.score, c: it.comments, t: it.ts }))
+    .sort((a, b) => (SRC_WEIGHT[b.n] || 0) - (SRC_WEIGHT[a.n] || 0) || b.s - a.s);
+  const lead = sources[0] || { u: '' };
+  return {
+    id: eventId(keys), title: c.items.slice().sort((a, b) => (SRC_WEIGHT[b.source] || 0) - (SRC_WEIGHT[a.source] || 0) || b.score - a.score)[0].title,
+    heat: Math.round(heat * 10) / 10, nSources: sources.length, nItems: c.items.length,
+    sources, leadUrl: lead.u,
+  };
+}).sort((a, b) => b.heat - a.heat);
+// 事件热度历史：{ id: [{t: ISO, h: heat, n: 源数}] }，保留 7 天，用于「较 6h 前」涨跌
+const EVENT_HISTORY_DAYS = 7;
+const evHistCut = new Date(Date.now() - EVENT_HISTORY_DAYS * 86400000).toISOString();
+const eventHistory = {};
+for (const [k, arr] of Object.entries(prev.eventHistory || {})) {
+  const keep = (Array.isArray(arr) ? arr : []).filter((x) => x && x.t >= evHistCut).slice(-40);
+  if (keep.length) eventHistory[k] = keep;
+}
+const nowIso = now.toISOString();
+for (const e of eventOut) {
+  const arr = eventHistory[e.id] || [];
+  const older = arr.filter((x) => (new Date(nowIso).getTime() - new Date(x.t).getTime()) >= 6 * 3600000);
+  const last = older[older.length - 1];
+  e.delta = last ? Math.round((e.heat - last.h) * 10) / 10 : null;
+  e.isNew = arr.length === 0;
+  arr.push({ t: nowIso, h: e.heat, n: e.nSources });
+  eventHistory[e.id] = arr.slice(-40);
+}
+const eventsOut = eventOut.slice(0, 40);
 
 // ============ 10. 输出周报 Markdown ============
 const L = [];
@@ -555,6 +655,7 @@ const payload = {
   papersHotMonth: hotMonthOut,
   papersHot3Month: hot3Out,
   papersHotYear: hotYearOut,
+  events: eventsOut,
   funding,
   ph: phItems,
   showhn: showItems.map((s) => ({ title: s.title, url: s.url || `https://news.ycombinator.com/item?id=${s.id}`, score: s.score, comments: s.descendants || 0 })),
@@ -572,7 +673,7 @@ const payload = {
 fs.writeFileSync(LATEST_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digest = ${JSON.stringify(payload)};\n`, 'utf8');
 
 // ============ 12. 输出 digest_archive.js（30 天） ============
-const archivePayload = { updated: today, papers: mergedPapers, skills: mergedSkills, funding: mergedFunding, hotHistory };
+const archivePayload = { updated: today, papers: mergedPapers, skills: mergedSkills, funding: mergedFunding, hotHistory, eventHistory };
 fs.writeFileSync(ARCHIVE_JS, `window.WORKBENCH = window.WORKBENCH || {};\nwindow.WORKBENCH.digestArchive = ${JSON.stringify(archivePayload)};\n`, 'utf8');
 const archiveKB = (fs.statSync(ARCHIVE_JS).size / 1024).toFixed(1);
 

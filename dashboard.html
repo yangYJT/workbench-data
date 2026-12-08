@@ -173,6 +173,14 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .hot-delta.down{color:#ef4444;background:rgba(239,68,68,.12)}
 .hot-delta.flat{color:#6b7280;background:rgba(107,114,128,.12)}
 .hot-sum{font-size:11px;color:#9aa3ad;margin:-4px 0 8px}
+.src-chip{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(96,165,250,.12);color:#8ab4f8;margin:0 4px 4px 0;text-decoration:none}
+.src-chip:hover{background:rgba(96,165,250,.28)}
+.cur-score{color:var(--lime);font-size:13px}
+.cur-tier{font-size:9.5px;padding:0 5px;border-radius:3px;margin-left:6px;font-weight:700;vertical-align:middle}
+.cur-tier.tA{background:rgba(34,197,94,.15);color:#4ade80}
+.cur-tier.tB{background:rgba(96,165,250,.15);color:#8ab4f8}
+.cur-tier.tC{background:rgba(107,114,128,.15);color:#9ca3af}
+.cur-why{color:#d7dde3;line-height:1.7}
 .err-popup{font-size:11px;color:#fca5a5;margin-top:4px}
 </style>
 </head>
@@ -202,7 +210,9 @@ th{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
   </section>
 
   <section class="tab" id="tab-intel">
-    <div class="intel-hint"><b>三层时间窗</b> · 每条按首次发现日期落窗：<b>今日</b>（近 1–2 天）/ <b>本周</b>（1–7 天）/ <b>本月</b>（7–30 天）。论文新增<b>趋势速览</b>（分类分布）+ <b>社区热议</b>（今年 / 近 3 月 / 近 1 月，按 HN 分数，不编造引用数）；Skill 支持<b>按分类筛选</b>并聚合全部合集。任一卡片可点下方 <b>⭐🧪🚀🗄</b> 归入池子，标记项会置顶并显示徽章。</div>
+    <div class="intel-hint"><b>三层时间窗</b> · 每条按首次发现日期落窗：<b>今日</b>（近 1–2 天）/ <b>本周</b>（1–7 天）/ <b>本月</b>（7–30 天）。<b>热点事件榜</b>按「事件 × 独立来源数」算热度、24h 减半，与 6h 前快照对比标涨跌；论文新增<b>趋势速览</b>（分类分布）+ <b>社区热议</b>（今年 / 近 3 月 / 近 1 月，按 HN 分数，不编造引用数）；Skill 支持<b>按分类筛选</b>并聚合全部合集。任一卡片可点下方 <b>⭐🧪🚀🗄</b> 归入池子，标记项会置顶并显示徽章。</div>
+    <details class="block" id="curatedBlock" open><summary>🎯 今日精选 <small>agent 双维评分 · 机会价值 × 可验证性</small><span class="righttag" id="curatedCount"></span></summary><div class="body" id="curatedList"></div></details>
+    <details class="block" open><summary>🔥 热点事件榜 <small>事件 × 独立来源数 · 24h 半衰 · 较 6h 前</small><span class="righttag" id="eventCount"></span></summary><div class="body" id="eventList"></div></details>
     <details class="block"><summary>论文 <small>arXiv 六分类 · 最新速递 / 社区热议趋势</small></summary><div class="body" id="papersList"></div></details>
     <details class="block"><summary>Skill <small>合集挖掘 · 按分类筛选 / 时间窗</small></summary><div class="body" id="skillsIntelList"></div></details>
     <details class="block"><summary>风投 / 创业思路 <small>Crunchbase · TechCrunch · HN 融资</small></summary><div class="body" id="fundingList"></div></details>
@@ -263,6 +273,7 @@ const CDN_HOSTS = [
 const BATCH_CRITICAL = [
   ['tools','tools.js'], ['sources','sources.js'],
   ['translations','translations.js'], ['digest','digest.js'],
+  ['curated','curated.js'],
   ['blogger','blogger.js'], ['tracks','tracks.js']
 ];
 const BATCH_HEAVY = [
@@ -275,6 +286,7 @@ const LOCAL_FALLBACK = {
   tools:'工具栏/tools.js', sources:'信息栏/sources.js',
   translations:'信息栏/translations.js', translationsAbs:'信息栏/translations_abstract.js',
   digest:'信息栏/digest_latest.js', digestArchive:'信息栏/digest_archive.js',
+  curated:'信息栏/curated.js',
   blogger:'数据/blogger_stats.js', bloggerFull:'数据/blogger_full.js', tracks:'赛道库/tracks.js'
 };
 // jsDelivr 浏览器缓存默认 7 天，加按小时变化的参数，保证每小时能取到最新
@@ -421,6 +433,8 @@ const papers = digest ? (digest.papers || []) : [];
 const ph = digest ? (digest.ph || []) : [];
 const showhn = digest ? (digest.showhn || []) : [];
 const news = digest ? (digest.hn || []) : [];
+const events = digest ? (digest.events || []) : [];
+const curated = W.curated || null;
 const hf = digest ? (digest.hf || []) : [];
 const funding = digest ? (digest.funding || []) : [];
 const skillCandidates = digest ? (digest.skillCandidates || []) : [];
@@ -721,6 +735,56 @@ $('#newsList').innerHTML = news.length ? news.map((h) => item(
   esc(zt(h.url, h.title)), h.score + ' 分',
   '<p class="small">' + esc(h.title) + '</p><p>' + h.comments + ' 条评论 · <a href="' + h.url + '" target="_blank">打开 →</a></p>'
 )).join('') : empty('本次没有新闻');
+
+// 今日精选：agent 打分后的结果，无数据时整块隐藏
+(function(){
+  const block = document.getElementById('curatedBlock');
+  const box = document.getElementById('curatedList');
+  if (!block || !box) return;
+  const list = (curated && curated.items) || [];
+  if (!list.length) { block.style.display = 'none'; return; }
+  document.getElementById('curatedCount').textContent = list.length + ' 条 · ' + (curated.date || '');
+  box.innerHTML = (curated.criteria ? '<div class="hot-sum">' + esc(curated.criteria) + '</div>' : '') +
+    list.map(function(c){
+      const tier = c.tier ? '<span class="cur-tier t' + esc(c.tier) + '">' + esc(c.tier) + '</span>' : '';
+      const tag = c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '';
+      return item(
+        '<b class="cur-score">' + (c.score || 0) + '</b> ' + esc(c.titleZh || c.title) + tier + tag,
+        esc(c.source || ''),
+        (c.why ? '<p class="cur-why">' + esc(c.why) + '</p>' : '') +
+        '<p><a href="' + esc(c.url) + '" target="_blank">打开原文 →</a></p>'
+      );
+    }).join('');
+})();
+
+// 热点事件榜：热度 = Σ(来源权重 × 0.5^(小时/24))，独立来源越多越热
+const EV_SRC = { 'Hacker News': 'HN', 'Show HN': 'ShowHN', 'Product Hunt': 'PH', 'TechCrunch Startups': 'TC', 'Crunchbase News': 'CB', 'Hugging Face': 'HF', 'GitHub': 'GH', 'arXiv': 'arXiv' };
+function eventRows(list){
+  return list.map(function(e){
+    const chips = (e.sources || []).map(function(s){
+      return '<a class="src-chip" href="' + esc(s.u) + '" target="_blank" title="' + esc(s.n) + (s.s ? ' · ' + s.s + ' 分' : '') + '">' + esc(EV_SRC[s.n] || s.n) + (s.s ? ' ' + s.s : '') + '</a>';
+    }).join('');
+    const delta = e.isNew
+      ? '<span class="hot-delta up" title="首次进入榜单">NEW</span>'
+      : (e.delta != null && e.delta !== 0
+        ? '<span class="hot-delta ' + (e.delta > 0 ? 'up' : 'down') + '" title="较 6h 前快照">' + (e.delta > 0 ? '▲+' : '▼') + e.delta + '</span>'
+        : (e.delta === 0 ? '<span class="hot-delta flat" title="较 6h 前快照">±0</span>' : ''));
+    return item(
+      esc(e.title) + delta,
+      '🔥 ' + e.heat + ' · ' + e.nSources + ' 源',
+      '<p class="small">' + chips + '</p>' +
+      '<p><a href="' + esc(e.leadUrl) + '" target="_blank">打开主源 →</a></p>'
+    );
+  }).join('');
+}
+(function(){
+  const multi = events.filter(function(e){ return e.nSources >= 2; }).length;
+  const cnt = document.getElementById('eventCount');
+  if (cnt) cnt.textContent = events.length ? ('共 ' + events.length + ' 个 · ' + multi + ' 个多源') : '';
+  document.getElementById('eventList').innerHTML = events.length
+    ? '<div class="hot-sum">热度 = Σ(来源权重 × 0.5^(小时/24) × 互动量)；同一事件按独立来源计一次，越新、越多人讨论越高</div>' + eventRows(events.slice(0, 30))
+    : empty('本次未生成事件榜，下次采集后出现');
+})();
 
 $('#hfList').innerHTML = hf.length ? hf.map((m) => item(
   esc(m.id), m.likes + ' 赞',
