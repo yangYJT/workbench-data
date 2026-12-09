@@ -14,18 +14,21 @@ const LATEST_JS = path.resolve(__dirname, '..', 'digest_latest.js');
 const ARCHIVE_JS = path.resolve(__dirname, '..', 'digest_archive.js');
 const UA = 'workbench-intel/1.0';
 const IS_WIN = process.platform === 'win32';
-// 直连优先：仅当显式设置了 HTTP_PROXY 才走代理（当前环境代理不可用，直连反而通）
-const PROXY = process.env.HTTP_PROXY || '';
+// 显式设置 HTTP(S)_PROXY 时全部走 curl 代理（本地）；Actions 境外 runner 不设变量，保持直连。
+const PROXY = process.env.HTTPS_PROXY || process.env.HTTP_PROXY || '';
 const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
-function curlText(url) {
+function curlText(url, headers = {}) {
   const bin = IS_WIN ? 'curl.exe' : 'curl';
   const args = ['-sS', '--max-time', '30', '-H', `User-Agent: ${UA}`, '-L'];
+  for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
   if (PROXY) args.push('-x', PROXY);
   args.push(url);
   return execFileSync(bin, args, { encoding: 'utf8', maxBuffer: 1e8, timeout: 45000 });
 }
 async function getText(url, headers = {}) {
+  // 有代理时跳过 fetch：Node fetch 不读环境代理，会白等 25s 超时再回退
+  if (PROXY) return curlText(url, headers);
   try {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA, ...headers },
@@ -33,7 +36,7 @@ async function getText(url, headers = {}) {
     });
     if (!res.ok) throw new Error(String(res.status));
     return await res.text();
-  } catch { return curlText(url); }
+  } catch { return curlText(url, headers); }
 }
 async function getJSON(url, headers = {}) {
   return JSON.parse(await getText(url, headers));
