@@ -1,6 +1,6 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "counts": {
     "bloggers": 60,
     "records": 52,
