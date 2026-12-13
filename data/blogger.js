@@ -1,12 +1,12 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-08",
+  "updated": "2026-12-13",
   "counts": {
-    "bloggers": 52,
-    "records": 43,
-    "changelog": 51,
+    "bloggers": 60,
+    "records": 52,
+    "changelog": 53,
     "byTrack": {
-      "unclassified": 6,
+      "unclassified": 14,
       "digital-goods": 4,
       "knowledge": 7,
       "dev-product": 19,
@@ -16,6 +16,18 @@ window.WORKBENCH.blogger = {
     }
   },
   "recent": [
+    {
+      "timestamp": "2026-12-14 10:25",
+      "target": "rec_* 25 条",
+      "action": "把 v1 未复核结论迁入 v2 并统一标注未核实",
+      "description": ""
+    },
+    {
+      "timestamp": "2026-12-14 10:20",
+      "target": "E:\\AI-workspace\\调研报告_v2",
+      "action": "确立 v2 为唯一主库，迁入 v1 新增的 9 条调研与 8 个博主",
+      "description": ""
+    },
     {
       "timestamp": "2026-12-08 12:10",
       "target": "数字生命卡兹克《今天，我决定开源「AI Hot」》（抖音图文文章）",
@@ -39,18 +51,6 @@ window.WORKBENCH.blogger = {
       "target": "同一 aweme_id 7675358206412440436 的两条重复记录",
       "action": "merge_records",
       "description": "删除 rec_claude_001（Claude+TRAE 导入），保留 rec_trae_001（TRAE）作为唯一条目。超有财作品 2026-08-18 这一条视频从此只在看板出现一次。"
-    },
-    {
-      "timestamp": "2026-12-03 13:10",
-      "target": "第 1 批 24 条记录（23 个视频）",
-      "action": "update_records",
-      "description": "全量下载原视频并用 whisper 转写，23 份报告从「章节摘要级」升级为「逐字稿级」；同步修正看板 keyPoints/insights 与证据出处。2 条无口播作品（暗线情报、约在北方吧）如实标注，不做内容推断。"
-    },
-    {
-      "timestamp": "2026-12-02 23:59",
-      "target": "面壁者·思维实战 / 20261130_打赢了也算败仗",
-      "action": "重新调研面壁者·思维实战（短链解析成功，H5分享页取到全文）",
-      "description": ""
     }
   ],
   "dbPath": "blogger.html"
