@@ -317,7 +317,6 @@ window.WORKBENCH.zh.title = {
     "https://arxiv.org/abs/2605.22391": "Epicure：探索食品成分嵌入的新兴几何结构",
     "https://arxiv.org/abs/2605.29713": "《生成式人工智能基础小册子：直观的数学入门》",
     "https://arxiv.org/abs/2606.03673": "追逐闪电：探测、表征和识别强大的天基GNSS干扰源",
-    "https://arxiv.org/abs/2606.14068": "对男性更严苛？在各种冲突情境下评估大语言模型对性别不对称道德框架的判断",
     "https://arxiv.org/abs/2606.16140": "VibeThinker-3B：探索小语言模型中可验证推理的前沿",
     "https://arxiv.org/abs/2607.25398": "HANDBOOK.md：遵循长上下文智能体指令的基准",
     "https://arxiv.org/abs/2609.03344": "大型语言模型作为一种认知病毒",
