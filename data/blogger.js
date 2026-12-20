@@ -1,12 +1,12 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "counts": {
-    "bloggers": 61,
-    "records": 54,
-    "changelog": 57,
+    "bloggers": 68,
+    "records": 62,
+    "changelog": 63,
     "byTrack": {
-      "unclassified": 15,
+      "unclassified": 22,
       "digital-goods": 4,
       "knowledge": 7,
       "dev-product": 19,
@@ -17,39 +17,39 @@ window.WORKBENCH.blogger = {
   },
   "recent": [
     {
-      "timestamp": "2026-12-14 10:25",
-      "target": "rec_* 25 条",
-      "action": "把 v1 未复核结论迁入 v2 并统一标注未核实",
+      "timestamp": "2026-12-20 10:05",
+      "target": "7717972233724955954（https://v.douyin.com/ePq57T0lqu4/）",
+      "action": "深度调研林亦LYi《我们起底了AI变现产业》（13分44秒）并入库",
       "description": ""
     },
     {
-      "timestamp": "2026-12-14 10:20",
-      "target": "E:\\AI-workspace\\调研报告_v2",
-      "action": "确立 v2 为唯一主库，迁入 v1 新增的 9 条调研与 8 个博主",
+      "timestamp": "2026-12-20 09:05",
+      "target": "7698292452286278258（https://v.douyin.com/w-O4CmXmTpE/）",
+      "action": "深度调研观屿客第二条作品《一无所有到成功实操经验分享》并入库",
       "description": ""
     },
     {
-      "timestamp": "2026-12-14 03:20",
-      "target": "矩阵与看板",
-      "action": "纠正旧结论：收藏/转发写反、秋芝46%成立、大成营收不可信",
+      "timestamp": "2026-12-17 10:20",
+      "target": "本地文本 E:\\AI-workspace\\新建 文本文档.txt",
+      "action": "拆解用户提供的未署名长文《AI四条赚钱线》，入库并抽出3条信号",
       "description": ""
     },
     {
-      "timestamp": "2026-12-14 03:10",
-      "target": "rec_* 20 条 + rec_dacheng_001",
-      "action": "接入网页详情接口，补齐 20 条作品真实互动数并批量转写口播；新增大成AI商业拆解",
+      "timestamp": "2026-12-15 23:25",
+      "target": "《说真的，普通人能搞钱的冷门路子太多了》（口令8rUjZebxfc9）",
+      "action": "补全①口令文章：用户贴出正文，完成8条冷门路子深度拆解并入库",
       "description": ""
     },
     {
-      "timestamp": "2026-12-14 01:35",
-      "target": "7711307251243339062",
-      "action": "新增小鱼拆AI生意《卧室假直播App》逐字稿级拆解",
+      "timestamp": "2026-12-15 23:05",
+      "target": "7719462649196816507 / 7693715498601841266 / 7690937045506487626 / 7716024722487610659",
+      "action": "批量调研4条抖音作品并入库：阿察察/豫游纪高公璞/观屿客/FutureBit",
       "description": ""
     },
     {
-      "timestamp": "2026-12-14 01:20",
-      "target": "rec_* 25 条",
-      "action": "复核 25 条未核实记录：3 条补到逐字稿级，其余标记页面可达·互动未复核",
+      "timestamp": "2026-12-15 23:05",
+      "target": "口令 8rUjZebxfc9（无短链、无 aweme_id）",
+      "action": "抓取失败留痕：抖音文章《说真的，普通人能搞钱的冷门路子太多了》无法获取",
       "description": ""
     }
   ],
