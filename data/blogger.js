@@ -1,12 +1,12 @@
 window.WORKBENCH = window.WORKBENCH || {};
 window.WORKBENCH.blogger = {
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "counts": {
-    "bloggers": 68,
-    "records": 62,
-    "changelog": 63,
+    "bloggers": 71,
+    "records": 64,
+    "changelog": 64,
     "byTrack": {
-      "unclassified": 22,
+      "unclassified": 25,
       "digital-goods": 4,
       "knowledge": 7,
       "dev-product": 19,
@@ -16,6 +16,12 @@ window.WORKBENCH.blogger = {
     }
   },
   "recent": [
+    {
+      "timestamp": "2026-12-23 01:30",
+      "target": "7722142300175912243 / 7721688991200348283 / 7721846450878975267",
+      "action": "批量深度调研春节/AI搞钱三条作品并入库（梁策的AI、路导运营日记、蜗牛学长）",
+      "description": ""
+    },
     {
       "timestamp": "2026-12-20 10:05",
       "target": "7717972233724955954（https://v.douyin.com/ePq57T0lqu4/）",
@@ -44,12 +50,6 @@ window.WORKBENCH.blogger = {
       "timestamp": "2026-12-15 23:05",
       "target": "7719462649196816507 / 7693715498601841266 / 7690937045506487626 / 7716024722487610659",
       "action": "批量调研4条抖音作品并入库：阿察察/豫游纪高公璞/观屿客/FutureBit",
-      "description": ""
-    },
-    {
-      "timestamp": "2026-12-15 23:05",
-      "target": "口令 8rUjZebxfc9（无短链、无 aweme_id）",
-      "action": "抓取失败留痕：抖音文章《说真的，普通人能搞钱的冷门路子太多了》无法获取",
       "description": ""
     }
   ],
